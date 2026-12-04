@@ -10,25 +10,21 @@
     pseudo: {
       lines: ['INSERTION-SORT(A)', 'for j = 2 to A.length', '    key = A[j]', '    // Вставка в A[1..j − 1]', '    i = j − 1', '    while i > 0 и A[i] > key', '        A[i + 1] = A[i]', '        i = i − 1', '    A[i + 1] = key'],
       map: { start: 0, outer: 1, key: 2, init: 4, check: 5, shift: 6, dec: 7, insert: 8, done: 1 },
-      note: 'Индексы от 1 · граница for включительна · подсвечена текущая операция.',
       offset: 1,
     },
     python: {
       lines: ['def insertion_sort(a):', '    for j in range(1, len(a)):', '        key = a[j]', '        i = j - 1', '        while i >= 0 and a[i] > key:', '            a[i + 1] = a[i]', '            i -= 1', '        a[i + 1] = key'],
       map: { start: 0, outer: 1, key: 2, init: 3, check: 4, shift: 5, dec: 6, insert: 7, done: 1 },
-      note: 'Индексы от 0 · правая граница range не включается · список меняется на месте.',
       offset: 0,
     },
     js: {
       lines: ['function insertionSort(a) {', '  for (let j = 1; j < a.length; j++) {', '    const key = a[j];', '    let i = j - 1;', '    while (i >= 0 && a[i] > key) {', '      a[i + 1] = a[i];', '      i--;', '    }', '    a[i + 1] = key;', '  }', '}'],
       map: { start: 0, outer: 1, key: 2, init: 3, check: 4, shift: 5, dec: 6, insert: 8, done: 9 },
-      note: 'Индексы от 0 · исходный массив меняется на месте · && проверяет границу первым.',
       offset: 0,
     },
     cpp: {
       lines: ['void insertionSort(std::vector<int>& a) {', '  const int n = static_cast<int>(a.size());', '  for (int j = 1; j < n; ++j) {', '    const int key = a[j];', '    int i = j - 1;', '    while (i >= 0 && a[i] > key) {', '      a[i + 1] = a[i];', '      --i;', '    }', '    a[i + 1] = key;', '  }', '}'],
       map: { start: 0, outer: 2, key: 3, init: 4, check: 5, shift: 6, dec: 7, insert: 9, done: 10 },
-      note: 'Индексы от 0 · нужен #include <vector> · & передаёт вектор по ссылке.',
       offset: 0,
     },
   };
@@ -43,6 +39,7 @@
     emit('start');
     for (j = 1; j < a.length; j++) {
       i = null;
+      key = null;
       emit('outer');
       key = a[j];
       emit('key', { source: j });
@@ -119,7 +116,6 @@
       });
       code.append(row);
     });
-    $('codeNote').textContent = languages[language].note;
     $('arrayIndexes').replaceChildren(...initial.map((_, n) => {
       const label = document.createElement('span');
       label.textContent = n + languages[language].offset;
@@ -152,14 +148,28 @@
       cell.textContent = event.a[index];
       cell.classList.toggle('is-sorted', index < event.prefix);
       cell.classList.toggle('is-key', (event.kind === 'key' && index === event.j) || (event.kind === 'insert' && index === event.destination));
-      cell.classList.toggle('is-compare', event.kind === 'check' && event.i >= 0 && index === event.i);
+      cell.classList.toggle('is-current-j', index === event.j);
+      cell.classList.toggle('is-current-i', index === event.i);
       cell.setAttribute('aria-label', `A[${index + offset}] = ${event.a[index]}`);
     });
     const scopedExit = event.kind === 'done' && ['js', 'cpp'].includes(language);
-    const jDisplay = event.kind === 'done' && language === 'python' ? initial.length - 1 : event.j === null ? '—' : event.j + offset;
-    $('keyValue').textContent = scopedExit ? '—' : event.key ?? '—';
-    $('jValue').textContent = `j = ${scopedExit ? '—' : jDisplay}`;
-    $('iValue').textContent = `i = ${scopedExit || event.i === null ? '—' : event.i + offset}`;
+    const jDisplay = event.kind === 'done' && language === 'python' ? initial.length - 1 : event.j === null ? null : event.j + offset;
+    const values = [
+      ['keyValue', 'key', event.key],
+      ['jValue', 'j', jDisplay],
+      ['iValue', 'i', event.i === null ? null : event.i + offset],
+    ];
+    for (const [id, name, value] of values) {
+      const field = $(id);
+      const empty = scopedExit || value === null;
+      field.textContent = empty ? '' : value;
+      field.classList.toggle('is-empty', empty);
+      field.setAttribute('aria-label', `${name}: ${empty ? 'пусто' : value}`);
+    }
+    [...$('arrayIndexes').children].forEach((label, index) => {
+      label.classList.toggle('is-current-j', index === event.j);
+      label.classList.toggle('is-current-i', index === event.i);
+    });
     $('iterationLabel').textContent = event.kind === 'done' ? 'Готово' : event.j === null ? 'До первой итерации' : `Проход ${event.j} / ${initial.length - 1}`;
     $('stepDescription').textContent = describe(event);
     $('stepRange').value = step;
@@ -218,6 +228,9 @@
   $('nextSlide').addEventListener('click', (event) => {
     event.currentTarget.blur();
     window.deck.next();
+  });
+  $('nextSlide').addEventListener('keydown', (event) => {
+    if (event.key === ' ') event.stopPropagation();
   });
   $('stepRange').addEventListener('input', (event) => { pause(); goTo(Number(event.target.value), false); });
   // Сохраняем клавиши для вкладок и ползунка в фокусе. Остальные события

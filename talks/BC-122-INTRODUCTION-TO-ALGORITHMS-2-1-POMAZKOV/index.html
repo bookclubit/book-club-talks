@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сортировка вставкой — Алгоритмы: построение и анализ</title>
+    <meta name="description" content="Introduction to Algorithms">
+    <!-- Open Graph / соцсети -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Сортировка вставкой — Алгоритмы: построение и анализ">
+    <meta property="og:description" content="Introduction to Algorithms">
+    <meta property="og:image" content="https://bc-122-introduction-to-algorithms-2-1-pomazkov.pages.dev/assets/cover/introduction-to-algorithms.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Сортировка вставкой — Алгоритмы: построение и анализ">
+    <meta name="twitter:description" content="Introduction to Algorithms">
+    <meta name="twitter:image" content="https://bc-122-introduction-to-algorithms-2-1-pomazkov.pages.dev/assets/cover/introduction-to-algorithms.webp">
+    <!-- Тема до первой отрисовки: иначе светлый дек моргнёт тёмным. -->
+    <script>
+        try {
+            if (localStorage.getItem('bc-deck-theme') === 'light')
+                document.documentElement.setAttribute('data-theme', 'light');
+        } catch (e) {}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <!-- Локальные шрифты (Inter + JetBrains Mono), без внешних CDN -->
+    <link rel="stylesheet" href="assets/css/fonts.css">
+    <!-- Единый стиль дека (общий «хром» всех докладов) -->
+    <link rel="stylesheet" href="assets/css/deck.css">
+    <!-- Цвет книги (пишет генератор, таблица scripts/book-themes.mjs) -->
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <link rel="stylesheet" href="assets/css/insertion-sort.css">
+
+</head>
+<body data-hud="Алгоритмы: построение и анализ · Глава 2 · Сортировка вставкой">
+    <div class="progress" id="progressBar" style="width: 0%"></div>
+
+    <div class="deck-viewport">
+        <main class="deck-stage" id="deckStage">
+
+            <!-- Открытие стрима, автор и книга — только в первом докладе вечера -->
+            <section class="slide fx is-title is-opening" id="slide-opening" data-slide="1" data-chrome="opening" data-toc="Открытие стрима">
+                <div class="fx-wrap">
+                    <div class="title-meta" data-rv="fade"><span>Книжный клуб</span><span>27 ноября 2026 · 18:00 МСК</span></div>
+                    <div class="open-num" aria-hidden="true">122</div>
+                    <div class="fx-kicker" data-rv="fade"><span class="n">Стрим 122</span>Добро пожаловать</div>
+                    <h1 class="title-h" data-rv>Приступаем к изучению</h1>
+                    <p class="open-sub" data-rv><b>Алгоритмы: построение и анализ</b> · Глава 2 · 3 доклада</p>
+                    <div class="title-bar"></div>
+                    <div class="title-foot">
+                        <div class="open-speakers" data-rv="left"><em>Спикеры вечера</em><div class="os-row"><span class="os"><img src="assets/speakers/pomazkov-anton.webp" alt=""><b>Антон Помазков</b></span><span class="os"><img src="assets/speakers/nikiforov-artem.webp" alt=""><b>Артём Никифоров</b></span></div></div>
+                        <div class="open-links" data-rv="fade"><em>Клуб</em><div class="chips"><a class="chip" href="https://t.me/booksclubfrontend" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Telegram</a><a class="chip" href="https://www.youtube.com/@pomazkovclub" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 17a24.1 24.1 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.1 24.1 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>YouTube</a><a class="chip" href="https://vkvideo.ru/@pomazkovclub" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 6.5 17 10 7.5"/><path d="M13.5 7.5v9.5"/><path d="M13.5 12.5 19 7.5"/><path d="M15.3 11 19.5 17"/></svg>VK Видео</a><a class="chip" href="https://boosty.to/booksclub" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4.1 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>Boosty</a></div></div>
+                        <a class="title-book" data-rv="right" href="https://www.amazon.com/Introduction-Algorithms-3rd-MIT-Press/dp/0262033844" target="_blank" rel="noopener">
+                            <span><em>Книга</em><b>Алгоритмы: построение и анализ</b><span>Томас Кормен, Чарльз Лейзерсон, Рональд Ривест, Клиффорд Штайн</span></span>
+                            <img src="assets/cover/introduction-to-algorithms.webp" alt="">
+                        </a>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p><em>Текст</em> Открытие стрима: поздоровайтесь, назовите книгу и главу вечера, скажите, сколько будет докладов, и напомните про Telegram-канал клуба. Дальше — пара слов об авторе и книге, потом программа.</p>
+                </aside>
+            </section>
+            <section class="slide fx" id="slide-author" data-slide="2" data-chrome="author" data-toc="Кто написал книгу">
+                <div class="fx-wrap">
+                    <div class="fx-kicker" data-rv="fade">Кто написал книгу</div>
+                    <h2 class="fx-h" data-rv>Четыре автора</h2>
+                    <div class="fx-body">
+                        <div class="au-grid" style="--n:4">
+                            <a class="au-card" data-rv="pop" href="https://www.cs.dartmouth.edu/~thc/" target="_blank" rel="noopener"><img src="assets/authors/tomas-kormen.webp" alt=""><b>Томас Кормен</b><span>www.cs.dartmouth.edu/~thc ↗</span></a>
+                            <a class="au-card" data-rv="pop" href="https://people.csail.mit.edu/cel/" target="_blank" rel="noopener"><img src="assets/authors/charlz-leyzerson.webp" alt=""><b>Чарльз Лейзерсон</b><span>people.csail.mit.edu/cel ↗</span></a>
+                            <a class="au-card" data-rv="pop" href="https://people.csail.mit.edu/rivest/" target="_blank" rel="noopener"><img src="assets/authors/ronald-rivest.webp" alt=""><b>Рональд Ривест</b><span>people.csail.mit.edu/rivest ↗</span></a>
+                            <a class="au-card" data-rv="pop" href="https://www.columbia.edu/~cs2035/" target="_blank" rel="noopener"><img src="assets/authors/klifford-shtayn.webp" alt=""><b>Клиффорд Штайн</b><span>www.columbia.edu/~cs2035 ↗</span></a>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p><em>Текст</em> Слайд собран генератором из book-club-data. Допишите два-три факта об авторах: чем они известны и почему им стоит доверять.</p>
+                </aside>
+            </section>
+            <section class="slide fx" id="slide-book" data-slide="3" data-chrome="book" data-toc="Что это за книга">
+                <div class="fx-wrap">
+                    <div class="fx-kicker" data-rv="fade">Что это за книга</div>
+                    <div class="fx-body">
+                        <div class="bk2">
+                            <div class="bk2-cover" data-rv="left"><a href="https://www.amazon.com/Introduction-Algorithms-3rd-MIT-Press/dp/0262033844" target="_blank" rel="noopener"><img src="assets/cover/introduction-to-algorithms.webp" alt="Обложка книги Алгоритмы: построение и анализ"></a></div>
+                            <div>
+                                <div data-rv>
+                                    <div class="bk2-title">Алгоритмы: построение и анализ</div>
+                                    <p class="bk2-meta">Introduction to Algorithms · 3-е издание</p>
+                                    <p class="bk2-desc">Самая известная в мире «библия» по алгоритмам для программистов.</p>
+                                </div>
+                                <div class="stats" data-rv>
+                                    <div class="stat"><b data-count="35">35</b><span>глав в книге</span></div>
+                                    <div class="stat"><b data-count="3">3</b><span>тем в главе 2</span></div>
+                                </div>
+                                <div data-rv>
+                                    <div class="chaps" style="--chaps:12"><span class="chap" title="Роль алгоритмов в вычислениях">1</span><span class="chap is-now" title="Приступаем к изучению">2</span><span class="chap">3</span><span class="chap">4</span><span class="chap">5</span><span class="chap">6</span><span class="chap">7</span><span class="chap">8</span><span class="chap">9</span><span class="chap">10</span><span class="chap">11</span><span class="chap">12</span><span class="chap">13</span><span class="chap">14</span><span class="chap">15</span><span class="chap">16</span><span class="chap">17</span><span class="chap">18</span><span class="chap">19</span><span class="chap">20</span><span class="chap">21</span><span class="chap">22</span><span class="chap">23</span><span class="chap">24</span><span class="chap">25</span><span class="chap">26</span><span class="chap">27</span><span class="chap">28</span><span class="chap">29</span><span class="chap">30</span><span class="chap">31</span><span class="chap">32</span><span class="chap">33</span><span class="chap">34</span><span class="chap">35</span></div>
+                                    <p class="chaps-cap"><b>Глава 2</b> · Приступаем к изучению — сегодня</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p><em>Текст</em> Слайд собран генератором из book-club-data. Расскажите, почему клуб читает эту книгу и о чём глава, которую разбираем сегодня.</p>
+                </aside>
+            </section>
+
+            <section class="slide fx" data-slide="4" data-chrome="agenda">
+                <div class="timeline-next-container">
+                    <div class="fx-kicker" data-rv="fade">Стрим 122</div>
+                    <h2 class="fx-h" data-rv>Программа вечера</h2>
+                    <div class="timeline-next-columns" data-cols="1" data-density="normal">
+                        <div class="timeline-column">
+                            <div class="timeline-next">
+                            <div class="timeline-next-item next-large">
+                            <div class="timeline-next-marker active"></div>
+                            <div class="timeline-next-content">
+                                <div class="timeline-next-title">Сортировка вставкой</div>
+                                <div class="timeline-next-speaker">
+                                    <img class="timeline-next-speaker-avatar" src="assets/speakers/pomazkov-anton.webp" alt="">
+                                    <span class="timeline-next-speaker-name">Антон Помазков</span>
+                                </div>
+                            </div>
+                        </div>
+
+                            <div class="timeline-next-item">
+                            <div class="timeline-next-marker upcoming"></div>
+                            <div class="timeline-next-content">
+                                <div class="timeline-next-title">Анализ алгоритмов</div>
+                                <div class="timeline-next-speaker">
+                                    <img class="timeline-next-speaker-avatar" src="assets/speakers/pomazkov-anton.webp" alt="">
+                                    <span class="timeline-next-speaker-name">Антон Помазков</span>
+                                </div>
+                            </div>
+                        </div>
+
+                            <div class="timeline-next-item">
+                            <div class="timeline-next-marker upcoming"></div>
+                            <div class="timeline-next-content">
+                                <div class="timeline-next-title">Разработка алгоритмов</div>
+                                <div class="timeline-next-speaker">
+                                    <img class="timeline-next-speaker-avatar" src="assets/speakers/nikiforov-artem.webp" alt="">
+                                    <span class="timeline-next-speaker-name">Артём Никифоров</span>
+                                </div>
+                            </div>
+                        </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Титул доклада: глава, тема, кто читает и по какой книге.
+                 В первом докладе вечера идёт после программы, в остальных — первым. -->
+            <section class="slide fx is-title" data-slide="5" data-chrome="title">
+                <div class="fx-wrap">
+                    <div class="fx-kicker" data-rv="fade"><span class="n">Глава 2</span>Приступаем к изучению</div>
+                    <h1 class="title-h" data-rv>Сортировка вставкой</h1>
+                    <div class="title-bar"></div>
+                    <div class="title-foot">
+                        <a class="title-speaker" data-rv="left" href="https://t.me/kunjutone" target="_blank" rel="noopener">
+                            <img src="assets/speakers/pomazkov-anton.webp" alt="">
+                            <span><em>Доклад читает</em><b>Антон Помазков</b><i>@kunjutone</i></span>
+                        </a>
+                        <a class="title-book" data-rv="right" href="https://www.amazon.com/Introduction-Algorithms-3rd-MIT-Press/dp/0262033844" target="_blank" rel="noopener">
+                            <span><em>Книга</em><b>Алгоритмы: построение и анализ</b><span>Томас Кормен, Чарльз Лейзерсон, Рональд Ривест, Клиффорд Штайн</span></span>
+                            <img src="assets/cover/introduction-to-algorithms.webp" alt="">
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Здесь — контентные слайды доклада -->
+
+            <section class="slide fx is-content" id="task" data-content="1" data-toc="Условие задачи">
+                <div class="fx-wrap">
+                    <h2 class="fx-h">Условие задачи</h2>
+                    <div class="fx-body">
+                        <div class="is-task">
+                            <div class="is-task-text">
+                                <p><strong>Вход:</strong> последовательность из <var>n</var> чисел ⟨a₁, a₂, …, aₙ⟩.</p>
+                                <p><strong>Выход:</strong> перестановка ⟨a′₁, a′₂, …, a′ₙ⟩ входной последовательности, такая что <span class="is-no-wrap">a′₁ ≤ a′₂ ≤ … ≤ a′ₙ.</span></p>
+                            </div>
+                            <div class="is-flow" role="img" aria-label="Пример: из 5, 2, 4, 6, 1, 3 получаем 1, 2, 3, 4, 5, 6">
+                                <div class="is-array">
+                                    <span class="is-cell">5</span>
+                                    <span class="is-cell">2</span>
+                                    <span class="is-cell">4</span>
+                                    <span class="is-cell">6</span>
+                                    <span class="is-cell">1</span>
+                                    <span class="is-cell">3</span>
+                                </div>
+                                <span class="is-flow-arrow" aria-hidden="true">↓</span>
+                                <div class="is-array">
+                                    <span class="is-cell is-sorted">1</span>
+                                    <span class="is-cell is-sorted">2</span>
+                                    <span class="is-cell is-sorted">3</span>
+                                    <span class="is-cell is-sorted">4</span>
+                                    <span class="is-cell is-sorted">5</span>
+                                    <span class="is-cell is-sorted">6</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>Начните с числового примера справа. Затем сформулируйте два требования: порядок не убывает, состав входной последовательности сохраняется вместе с повторениями. Этот же пример используется в демонстрации алгоритма.</p>
+                </aside>
+            </section>
+            <section class="slide fx is-content" id="method" data-content="2" data-toc="Используем сортировку вставкой">
+                <div class="fx-wrap">
+                    <div class="fx-kicker">Сортировка вставкой</div>
+                    <h2 class="fx-h">Используем сортировку вставкой</h2>
+                    <div class="fx-body">
+                        <div class="is-editorial">
+                            <div>
+                                <p class="is-method-text"><strong>Сортировка вставками</strong> (Insertion Sort) — это простой алгоритм сортировки, который строит упорядоченный массив по одному элементу за раз, вставляя каждый следующий элемент на нужное место среди уже отсортированных.</p>
+                                <ul class="is-properties">
+                                    <li class="is-property">
+                                        <button type="button" aria-expanded="false" aria-describedby="small-data-tip">Молниеносная работа на малых данных <span aria-hidden="true">ⓘ</span></button>
+                                        <p id="small-data-tip" class="is-property-tip" role="tooltip">На небольших массивах сортировка вставками часто работает быстрее более сложных алгоритмов. Timsort в CPython удлиняет короткие серии двоичными вставками, а реализация Introsort в libstdc++ использует сортировку вставками на заключительном этапе.</p>
+                                    </li>
+                                    <li class="is-property">
+                                        <button type="button" aria-expanded="false" aria-describedby="in-place-tip">Сортировка на месте (in-place) <span aria-hidden="true">ⓘ</span></button>
+                                        <p id="in-place-tip" class="is-property-tip" role="tooltip">Алгоритм переставляет числа прямо в исходном массиве A[1..n]. Объём дополнительной памяти постоянен: он нужен для счётчиков и одной переменной для «карты в руке».</p>
+                                    </li>
+                                </ul>
+                            </div>
+                            <figure class="is-sort-diagram" role="img" aria-label="Схема сортировки вставками. 3, 2, 1, 5, 4 превращается в 2, 3, 1, 5, 4, затем в 1, 2, 3, 5, 4 и в 1, 2, 3, 4, 5. Стрелки показывают сдвиги.">
+                                <svg viewBox="0 0 420 605" aria-hidden="true">
+                                    <defs>
+                                        <marker id="sortArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                            <path d="M 0 0 L 10 5 L 0 10 Z" fill="currentColor"></path>
+                                        </marker>
+                                    </defs>
+                                    <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#sortArrow)">
+                                        <path d="M 42 46 V 11 H 126 V 42"></path>
+                                        <path d="M 126 116 V 149 H 42 V 120"></path>
+                                        <path d="M 42 219 V 184 H 116 V 215"></path>
+                                        <path d="M 138 219 V 184 H 210 V 215"></path>
+                                        <path d="M 210 289 V 321 H 42 V 293"></path>
+                                        <path d="M 294 391 V 357 H 378 V 387"></path>
+                                        <path d="M 378 461 V 495 H 294 V 465"></path>
+                                    </g>
+                                </svg>
+                                <div class="is-array">
+                                    <span class="is-cell is-key">3</span>
+                                    <span class="is-cell is-key">2</span>
+                                    <span class="is-cell">1</span>
+                                    <span class="is-cell">5</span>
+                                    <span class="is-cell">4</span>
+                                </div>
+                                <div class="is-array">
+                                    <span class="is-cell is-sorted">2</span>
+                                    <span class="is-cell is-sorted">3</span>
+                                    <span class="is-cell is-key">1</span>
+                                    <span class="is-cell">5</span>
+                                    <span class="is-cell">4</span>
+                                </div>
+                                <div class="is-array">
+                                    <span class="is-cell is-sorted">1</span>
+                                    <span class="is-cell is-sorted">2</span>
+                                    <span class="is-cell is-sorted">3</span>
+                                    <span class="is-cell">5</span>
+                                    <span class="is-cell is-key">4</span>
+                                </div>
+                                <div class="is-array">
+                                    <span class="is-cell is-sorted">1</span>
+                                    <span class="is-cell is-sorted">2</span>
+                                    <span class="is-cell is-sorted">3</span>
+                                    <span class="is-cell is-sorted">4</span>
+                                    <span class="is-cell is-sorted">5</span>
+                                </div>
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>Схема показывает вставки 2, 1 и 4. Число 5 уже оказывается на своём месте в отсортированной части. Источники для подсказки: https://github.com/python/cpython/blob/main/Objects/listsort.txt и https://gcc.gnu.org/onlinedocs/gcc-15.2.0/libstdc%2B%2B/api/a00737_source.html.</p>
+                </aside>
+            </section>
+            <section class="slide fx is-content" id="cards" data-content="3" data-toc="Пример из жизни: карты">
+                <div class="fx-wrap">
+                    <h2 class="fx-h">Пример из жизни: карты</h2>
+                    <div class="fx-body">
+                        <button class="is-cards-scene" id="cardsScene" type="button" aria-label="Взять следующую карту">
+                            <span class="is-card-hand" aria-hidden="true"></span>
+                            <span class="is-card-stack" aria-hidden="true"></span>
+                            <span class="is-card-reach" aria-hidden="true"></span>
+                            <span class="is-card-action" aria-hidden="true">↙</span>
+                        </button>
+                        <span class="is-visually-hidden" id="cardsStatus" role="status"></span>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>Первый клик берёт карту из стопки. Каждый следующий клик добавляет одну карту в отсортированный ряд слева. Если место занято, большие карты сдвигаются вправо по одной, начиная с правой. После последней карты клик сбрасывает пример.</p>
+                </aside>
+            </section>
+            <section class="slide fx is-content" id="implementation" data-content="4" data-toc="Как работает сортировка вставкой">
+                <div class="fx-wrap">
+                    <h2 class="fx-h">Как работает сортировка вставкой</h2>
+                    <div class="fx-body">
+                        <div class="is-demo" id="insertionDemo">
+                            <div class="is-visual">
+                                <div class="is-demo-heading">
+                                    <span id="iterationLabel">До первой итерации</span>
+                                </div>
+                                <div class="is-indexes" id="arrayIndexes">
+                                </div>
+                                <div class="is-array-area">
+                                    <div class="is-array" id="demoArray">
+                                    </div>
+                                    <div class="is-motion-layer" aria-hidden="true">
+                                    </div>
+                                </div>
+                                <div class="is-variable-row">
+                                    <div class="is-variable is-variable-key">
+                                        <span class="is-label">key · сохранённый ключ</span>
+                                        <output id="keyValue" aria-label="Значение key"></output>
+                                    </div>
+                                    <div class="is-variable is-variable-j">
+                                        <span class="is-label">j</span>
+                                        <output id="jValue" aria-label="Значение j"></output>
+                                    </div>
+                                    <div class="is-variable is-variable-i">
+                                        <span class="is-label">i</span>
+                                        <output id="iValue" aria-label="Значение i"></output>
+                                    </div>
+                                </div>
+                                <p class="is-status" id="stepDescription" role="status" aria-live="polite"></p>
+                                <div class="is-demo-controls">
+                                    <button type="button" id="stepBack" aria-label="Предыдущий шаг">← Назад</button>
+                                    <button type="button" id="playDemo" aria-pressed="false">▶ Запустить</button>
+                                    <button type="button" id="stepForward">Шаг →</button>
+                                    <button type="button" id="resetDemo" aria-label="Сбросить демонстрацию">↺ Сначала</button>
+                                </div>
+                                <div class="is-step-track">
+                                    <input type="range" id="stepRange" min="0" value="0" aria-label="Шаг алгоритма">
+                                    <output id="stepCounter">
+                                    </output>
+                                </div>
+                            </div>
+                            <div class="is-code-panel">
+                                <div class="is-code-tabs" role="tablist" aria-label="Язык реализации">
+                                    <button type="button" role="tab" id="tab-pseudo" aria-controls="codePanel" aria-selected="true" data-language="pseudo">Псевдокод</button>
+                                    <button type="button" role="tab" id="tab-python" aria-controls="codePanel" aria-selected="false" tabindex="-1" data-language="python">Python</button>
+                                    <button type="button" role="tab" id="tab-js" aria-controls="codePanel" aria-selected="false" tabindex="-1" data-language="js">JavaScript</button>
+                                    <button type="button" role="tab" id="tab-cpp" aria-controls="codePanel" aria-selected="false" tabindex="-1" data-language="cpp">C++</button>
+                                </div>
+                                <div id="codePanel" role="tabpanel" aria-labelledby="tab-pseudo" tabindex="0">
+                                    <pre id="algorithmCode">
+                                    </pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>Начните с псевдокода: индексы от 1, как в книге. Один шаг соответствует одной операции или проверке. Объясните, что при сдвиге происходит копирование: исходная ячейка сохраняет старое число, а ключ отдельно сохранён в переменной. На вкладках Python, JavaScript и C++ индексы от нуля, текущее состояние алгоритма сохраняется. До прохода с единицей можно идти автоматически, затем остановиться и разобрать сдвиги вручную. К инварианту ведут стрелка вправо и кнопка «Следующий слайд».</p>
+                </aside>
+                <button type="button" id="nextSlide">Следующий слайд →</button>
+            </section>
+            <section class="slide fx is-content" id="invariant" data-content="5" data-toc="Как доказать, что в алгоритме нет ошибок?">
+                <div class="fx-wrap">
+                    <h2 class="fx-h">Как доказать, что в алгоритме нет ошибок?</h2>
+                    <div class="fx-body">
+                        <div class="is-argument">
+                            <div class="is-argument-tests">
+                                <p>«Проверили на миллионе тестов — сработало. Значит ли это, что алгоритм правильный?»</p>
+                                <p class="is-argument-result"><strong>Нет.</strong> Тесты показывают, как алгоритм работает на проверенных входных данных.</p>
+                            </div>
+                            <div class="is-argument-proof">
+                                <p>В программировании для этого используют <span class="is-property is-invariant-term"><button type="button" aria-expanded="false" aria-describedby="invariant-tip">инвариант цикла</button><span id="invariant-tip" class="is-property-tip" role="tooltip">Инвариант цикла — утверждение, которое выполняется перед первой итерацией и остаётся верным после каждой итерации.</span></span>.</p>
+                                <p class="is-argument-result">Инвариант помогает математически доказать, что алгоритм выдаёт правильный результат для всех допустимых входных данных.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>Инвариант — утверждение, которое выполняется перед каждой итерацией. Для сортировки вставками A[1..j−1] отсортирован и содержит те же элементы, что были в нём изначально. Инвариант проверяем на границе итераций внешнего for.</p>
+                </aside>
+            </section>
+            <section class="slide fx is-content" id="proof" data-content="6" data-toc="Как доказать корректность">
+                <div class="fx-wrap">
+                    <h2 class="fx-h">Как доказать корректность</h2>
+                    <div class="fx-body">
+                        <p class="is-proof-intro">Чтобы инвариант превратился в железобетонное доказательство корректности, он обязан пройти <strong>три проверки</strong>.</p>
+                        <div class="is-proof-grid">
+                            <article>
+                                <img class="is-proof-icon" src="assets/icons/initialization.webp" width="100" height="100" alt="">
+                                <h3>Инициализация</h3>
+                                <p>Утверждение верно <em>до начала</em> самой первой итерации цикла.</p>
+                            </article>
+                            <article>
+                                <img class="is-proof-icon" src="assets/icons/maintenance.webp" width="100" height="100" alt="">
+                                <h3>Сохранение</h3>
+                                <p>Если утверждение было верно перед очередной итерацией, то оно остаётся верным и <em>после</em> неё, то есть перед следующей.</p>
+                            </article>
+                            <article>
+                                <img class="is-proof-icon" src="assets/icons/termination.webp" width="100" height="100" alt="">
+                                <h3>Завершение</h3>
+                                <p>В момент, когда цикл останавливается, инвариант вместе с условием выхода из цикла гарантирует, что мы получили ровно тот результат, который хотели.</p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>Первые две проверки похожи на математическую индукцию. Последняя использует условие выхода из цикла, чтобы связать инвариант с результатом алгоритма.</p>
+                </aside>
+            </section>
+            <section class="slide fx is-content is-proof-step" id="initialization" data-content="7" data-toc="Инициализация">
+                <div class="fx-wrap">
+                    <h2 class="fx-h">Инициализация</h2>
+                    <div class="fx-body">
+                        <div class="is-proof-layout">
+                            <p class="is-proof-lead">В сортировке вставками левая часть массива (от 1 до <code>j-1</code>) всегда должна быть отсортирована.</p>
+                            <p>Проверяем инвариант сразу после присваивания <code>j = 2</code>, до первой проверки <code>j ≤ A.length</code>.</p>
+                            <div class="is-proof-visual">
+                                <p class="is-equation">A[1..j − 1] = A[1..2 − 1] = <strong>A[1..1]</strong></p>
+                            </div>
+                            <p>В <code>A[1..1]</code> всего один элемент. Он остался на месте, а массив из одного числа уже отсортирован.</p>
+                            <div class="is-proof-visual">
+                                <div class="is-prefix">
+                                    <div class="is-array">
+                                        <span class="is-cell is-sorted">5</span>
+                                        <span class="is-cell">2</span>
+                                        <span class="is-cell">4</span>
+                                        <span class="is-cell">6</span>
+                                        <span class="is-cell">1</span>
+                                        <span class="is-cell">3</span>
+                                    </div>
+                                    <span class="is-prefix-bracket" style="--prefix: 1">A[1]</span>
+                                </div>
+                            </div>
+                            <p class="is-proof-result"><strong>Инициализация верна.</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>Подставляем j = 2 в инвариант: A[1..2−1] — это A[1..1]. Был ли первый элемент в этом подмассиве изначально? Да, массив ещё не менялся. Может ли одно число стоять в неправильном порядке? Нет, ему не с чем сравниваться.</p>
+                </aside>
+            </section>
+            <section class="slide fx is-content is-proof-step" id="maintenance" data-content="8" data-toc="Сохранение">
+                <div class="fx-wrap">
+                    <h2 class="fx-h">Сохранение</h2>
+                    <div class="fx-body">
+                        <div class="is-proof-layout">
+                            <p class="is-proof-lead">Если перед началом итерации цикла наше утверждение (инвариант) было верным, останется ли оно верным после того, как алгоритм выполнит очередной шаг цикла?</p>
+                            <p>Перед итерацией <code>A[1..j − 1]</code> уже отсортирован и содержит исходные элементы.</p>
+                            <div class="is-proof-visual is-proof-stages">
+                                <div>
+                                    <p class="is-label">До итерации · j = 5</p>
+                                    <div class="is-array">
+                                        <span class="is-cell is-sorted">2</span>
+                                        <span class="is-cell is-sorted">4</span>
+                                        <span class="is-cell is-sorted">5</span>
+                                        <span class="is-cell is-sorted">6</span>
+                                        <span class="is-cell is-key">1</span>
+                                        <span class="is-cell">3</span>
+                                    </div>
+                                </div>
+                                <p class="is-proof-move"><span aria-hidden="true">↓</span> 6, 5, 4, 2 сдвигаются вправо. 1 встаёт в начало.</p>
+                                <div>
+                                    <p class="is-label">После вставки · j<sub>нов</sub> = 6</p>
+                                    <div class="is-array">
+                                        <span class="is-cell is-sorted">1</span>
+                                        <span class="is-cell is-sorted">2</span>
+                                        <span class="is-cell is-sorted">4</span>
+                                        <span class="is-cell is-sorted">5</span>
+                                        <span class="is-cell is-sorted">6</span>
+                                        <span class="is-cell">3</span>
+                                    </div>
+                                </div>
+                                <p class="is-equation"><strong>A[1..j]</strong> = A[1..j<sub>нов</sub> − 1]</p>
+                            </div>
+                            <p><strong>Если алгоритм начинает шаг с отсортированной левой частью, он берет следующий элемент и вставляет его в правильное место. Тем самым он не нарушает порядок, а лишь увеличивает размер отсортированного участка.</strong></p>
+                            <p class="is-proof-result">Следовательно, свойство (инвариант) «сохраняется» от шага к шагу.</p>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>Предполагаем, что перед шагом j инвариант выполнен. Тело цикла сохраняет ключ (строка 2), сдвигает вправо большие элементы и вставляет ключ (строки 4–8 псевдокода книги). После строки 8 в A[1..j] те же исходные элементы, теперь в порядке. С увеличением j на 1 этот префикс снова равен A[1..jнов−1]. Для полностью формального доказательства можно отдельно выписать инвариант внутреннего while.</p>
+                </aside>
+            </section>
+            <section class="slide fx is-content is-proof-step" id="termination" data-content="9" data-toc="Завершение">
+                <div class="fx-wrap">
+                    <h2 class="fx-h">Завершение</h2>
+                    <div class="fx-body">
+                        <div class="is-proof-layout">
+                            <p class="is-proof-lead">Что мы получим, когда цикл остановится? Поможет ли нам инвариант доказать, что алгоритм решил поставленную задачу?</p>
+                            <p>Внешний цикл увеличивает <code>j</code> на 1 и останавливается, когда <code>j &gt; n</code>. При выходе <code>j = n + 1</code>.</p>
+                            <div class="is-proof-visual">
+                                <div class="is-proof-sequence">
+                                    <code>6 ≤ 6 <b>✓</b></code><span>→</span><code>7 ≤ 6 <b>✕</b></code>
+                                </div>
+                            </div>
+                            <p>Инвариант верен и при последней проверке. Подставляем <code>j = n + 1</code> и получаем <code>A[1..n]</code>.</p>
+                            <div class="is-proof-visual">
+                                <p class="is-equation">A[1..(n + 1) − 1] = <strong>A[1..n]</strong></p>
+                                <div class="is-prefix">
+                                    <div class="is-array">
+                                        <span class="is-cell is-sorted">1</span>
+                                        <span class="is-cell is-sorted">2</span>
+                                        <span class="is-cell is-sorted">3</span>
+                                        <span class="is-cell is-sorted">4</span>
+                                        <span class="is-cell is-sorted">5</span>
+                                        <span class="is-cell is-sorted">6</span>
+                                    </div>
+                                    <span class="is-prefix-bracket" style="--prefix: 6">Весь массив A</span>
+                                </div>
+                            </div>
+                            <p class="is-proof-result"><strong>Весь массив отсортирован, все исходные элементы сохранены.</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>В школьной индукции рассуждение продолжается для всех натуральных чисел. В сортировке цикл конечен: j растёт на единицу, а i во внутреннем while убывает и ограничен слева. При n ≥ 1 первое значение j, на котором условие ложно, — n + 1. Из инициализации и сохранения следует, что инвариант верен и при этой последней проверке. Подстановка даёт A[1..n], весь массив в порядке с исходным составом элементов. Для пустого массива цикл не запускается и результат также корректен.</p>
+                </aside>
+            </section>
+
+            <section class="slide fx" data-slide="6" data-chrome="whatnext">
+                <div class="timeline-next-container">
+                    <div class="fx-kicker" data-rv="fade">Дальше</div>
+                    <h2 class="fx-h" data-rv>Что далее</h2>
+                    <div class="timeline-next-columns" data-cols="1" data-density="normal">
+                        <div class="timeline-column">
+                            <div class="timeline-next">
+                            <div class="timeline-next-item completed">
+                            <div class="timeline-next-marker completed">
+                                <svg class="flat-icon" viewBox="0 0 24 24" style="width: 14px; height: 14px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </div>
+                            <div class="timeline-next-content">
+                                <div class="timeline-next-title">
+                                    <span style="text-decoration: line-through;">Сортировка вставкой</span>
+                                    <span class="timeline-badge-completed">Пройдено</span>
+                                </div>
+                                <div class="timeline-next-speaker">
+                                    <img class="timeline-next-speaker-avatar" src="assets/speakers/pomazkov-anton.webp" alt="">
+                                    <span class="timeline-next-speaker-name">Антон Помазков</span>
+                                </div>
+                            </div>
+                        </div>
+
+                            <div class="timeline-next-item next-large">
+                            <div class="timeline-next-marker active"></div>
+                            <div class="timeline-next-content">
+                                <div class="timeline-next-title">Анализ алгоритмов</div>
+                                <div class="timeline-next-speaker">
+                                    <img class="timeline-next-speaker-avatar" src="assets/speakers/pomazkov-anton.webp" alt="">
+                                    <span class="timeline-next-speaker-name">Антон Помазков</span>
+                                </div>
+                            </div>
+                        </div>
+
+                            <div class="timeline-next-item">
+                            <div class="timeline-next-marker upcoming"></div>
+                            <div class="timeline-next-content">
+                                <div class="timeline-next-title">Разработка алгоритмов</div>
+                                <div class="timeline-next-speaker">
+                                    <img class="timeline-next-speaker-avatar" src="assets/speakers/nikiforov-artem.webp" alt="">
+                                    <span class="timeline-next-speaker-name">Артём Никифоров</span>
+                                </div>
+                            </div>
+                        </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+</main>
+    </div>
+
+    
+
+
+    <!-- Переключатель темы: светлая ↔ тёмная (клавиша T) -->
+    <button class="theme-toggle" id="themeToggle" type="button" role="switch"
+            aria-checked="false" aria-label="Переключить тему" title="Светлая тема (T)">
+        <span class="theme-toggle-track">
+            <span class="theme-toggle-knob"></span>
+            <span class="theme-ico theme-ico-sun" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+            </span>
+            <span class="theme-ico theme-ico-moon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+            </span>
+        </span>
+    </button>
+
+    <!-- Содержание: список слайдов, клик — переход на слайд (клавиша O) -->
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false"
+            aria-controls="tocPanel" aria-label="Содержание презентации" title="Содержание (O)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"></path></svg>
+    </button>
+    <nav class="toc-panel" id="tocPanel" aria-label="Содержание презентации"></nav>
+
+    <!-- Движок презентации: клавиатура, масштаб, появление блоков, заметки (N) -->
+    <script src="assets/js/deck.js"></script>
+    <script src="assets/js/insertion-sort.js"></script>
+    <script src="assets/js/slide-interactions.js"></script>
+
+</body>
+</html>

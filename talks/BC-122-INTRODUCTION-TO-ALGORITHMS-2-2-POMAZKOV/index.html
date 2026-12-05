@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анализ алгоритмов — Алгоритмы: построение и анализ</title>
+    <meta name="description" content="Introduction to Algorithms">
+    <!-- Open Graph / соцсети -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Анализ алгоритмов — Алгоритмы: построение и анализ">
+    <meta property="og:description" content="Introduction to Algorithms">
+    <meta property="og:image" content="https://bc-122-introduction-to-algorithms-2-2-pomazkov.pages.dev/assets/cover/introduction-to-algorithms.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Анализ алгоритмов — Алгоритмы: построение и анализ">
+    <meta name="twitter:description" content="Introduction to Algorithms">
+    <meta name="twitter:image" content="https://bc-122-introduction-to-algorithms-2-2-pomazkov.pages.dev/assets/cover/introduction-to-algorithms.webp">
+    <!-- Тема до первой отрисовки: иначе светлый дек моргнёт тёмным. -->
+    <script>
+        try {
+            if (localStorage.getItem('bc-deck-theme') === 'light')
+                document.documentElement.setAttribute('data-theme', 'light');
+        } catch (e) {}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <!-- Локальные шрифты (Inter + JetBrains Mono), без внешних CDN -->
+    <link rel="stylesheet" href="assets/css/fonts.css">
+    <!-- Единый стиль дека (общий «хром» всех докладов) -->
+    <link rel="stylesheet" href="assets/css/deck.css">
+    <!-- Цвет книги (пишет генератор, таблица scripts/book-themes.mjs) -->
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <link rel="stylesheet" href="assets/css/algorithm-analysis.css">
+
+</head>
+<body data-hud="Алгоритмы: построение и анализ · Глава 2 · Анализ алгоритмов">
+    <div class="progress" id="progressBar" style="width: 0%"></div>
+
+    <div class="deck-viewport">
+        <main class="deck-stage" id="deckStage">
+
+            <!-- Открытие стрима, автор и книга — только в первом докладе вечера -->
+            
+            
+            
+
+
+            <!-- Титул доклада: глава, тема, кто читает и по какой книге.
+                 В первом докладе вечера идёт после программы, в остальных — первым. -->
+            <section class="slide fx is-title" data-slide="1" data-chrome="title">
+                <div class="fx-wrap">
+                    <div class="title-meta" data-rv="fade"><span>Книжный клуб</span><span>Стрим <b>122</b></span></div>
+                    <div class="fx-kicker" data-rv="fade"><span class="n">Глава 2</span>Приступаем к изучению</div>
+                    <h1 class="title-h" data-rv>Анализ алгоритмов</h1>
+                    <div class="title-bar"></div>
+                    <div class="title-foot">
+                        <a class="title-speaker" data-rv="left" href="https://t.me/kunjutone" target="_blank" rel="noopener">
+                            <img src="assets/speakers/pomazkov-anton.webp" alt="">
+                            <span><em>Доклад читает</em><b>Антон Помазков</b><i>@kunjutone</i></span>
+                        </a>
+                        <a class="title-book" data-rv="right" href="https://www.amazon.com/Introduction-Algorithms-3rd-MIT-Press/dp/0262033844" target="_blank" rel="noopener">
+                            <span><em>Книга</em><b>Алгоритмы: построение и анализ</b><span>Томас Кормен, Чарльз Лейзерсон, Рональд Ривест, Клиффорд Штайн</span></span>
+                            <img src="assets/cover/introduction-to-algorithms.webp" alt="">
+                        </a>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>В предыдущем разделе мы разобрали сортировку вставкой и убедились, что она выдаёт правильный результат. Теперь обсудим, как сравнивать алгоритмы независимо от оборудования и что считать при анализе сортировки вставкой.</p>
+                </aside>
+            </section>
+
+            <!-- Здесь — контентные слайды доклада -->
+
+            <section class="slide fx analysis-slide analysis-intro" id="compare-algorithms" data-slide="2">
+                <div class="fx-wrap">
+                    <h2 class="fx-h" data-rv>Как понять, какой алгоритм быстрее?</h2>
+                    <div class="fx-body">
+                        <div class="benchmark-pair">
+                            <div class="benchmark-run" data-viz-reveal>
+                                <h3>Алгоритм № 1</h3>
+                                <div class="benchmark-device">
+                                    <div class="benchmark-rack" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                                    <span>Суперкомпьютер</span>
+                                </div>
+                                <div class="benchmark-track" aria-hidden="true"><i></i></div>
+                                <strong class="benchmark-time">2 <small>мс</small></strong>
+                            </div>
+                            <div class="benchmark-run" data-viz-reveal>
+                                <h3>Алгоритм № 2</h3>
+                                <div class="benchmark-device">
+                                    <div class="benchmark-laptop" aria-hidden="true"><i></i></div>
+                                    <span>Старый ноутбук</span>
+                                </div>
+                                <div class="benchmark-track" aria-hidden="true"><i></i></div>
+                                <strong class="benchmark-time">10 <small>мс</small></strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>Дайте слушателям ответить. За 2 мс закончился первый запуск, за 10 мс — второй. По этим замерам нельзя определить, какой алгоритм быстрее при одинаковых условиях: у машин разная производительность. Дальше договоримся, как сравнивать сами алгоритмы.</p>
+                </aside>
+            </section>
+
+            <section class="slide fx analysis-slide analysis-intro" id="algorithm-analysis" data-slide="3">
+                <div class="fx-wrap">
+                    <h2 class="fx-h" data-rv>Анализ алгоритмов</h2>
+                    <div class="fx-body">
+                        <p class="intro-lead" data-rv><strong>Анализ алгоритмов</strong> — искусство предсказывать, сколько ресурсов потребует алгоритм, ещё до того, как вы сядете писать код.</p>
+                        <div class="resource-list">
+                            <div class="resource-primary" data-viz-reveal>
+                                <svg class="resource-icon" viewBox="0 0 48 48" aria-hidden="true">
+                                    <circle cx="24" cy="27" r="15"/><path d="M24 12V6m-5 0h10m7 9 4-4M24 19v8l5 4"/>
+                                </svg>
+                                <h3>Время вычислений</h3><p>Сколько шагов выполнит алгоритм.</p>
+                            </div>
+                            <div data-viz-reveal>
+                                <svg class="resource-icon" viewBox="0 0 48 48" aria-hidden="true">
+                                    <rect x="7" y="13" width="34" height="22" rx="3"/><path d="M14 35v5m7-5v5m6-5v5m7-5v5"/>
+                                    <rect x="13" y="19" width="5" height="9" rx="1"/><rect x="22" y="19" width="5" height="9" rx="1"/><rect x="31" y="19" width="5" height="9" rx="1"/>
+                                </svg>
+                                <h3>Память</h3><p>Сколько данных нужно хранить одновременно.</p>
+                            </div>
+                            <div data-viz-reveal>
+                                <svg class="resource-icon" viewBox="0 0 48 48" aria-hidden="true">
+                                    <path d="m24 13-13 18m13-18 13 18H11"/><circle cx="24" cy="10" r="5"/><circle cx="9" cy="35" r="5"/><circle cx="39" cy="35" r="5"/>
+                                </svg>
+                                <h3>Сеть</h3><p>Какая нужна пропускная способность.</p>
+                            </div>
+                            <div data-viz-reveal>
+                                <svg class="resource-icon" viewBox="0 0 48 48" aria-hidden="true">
+                                    <rect x="12" y="12" width="24" height="24" rx="3"/><rect x="19" y="19" width="10" height="10" rx="1"/>
+                                    <path d="M19 12V6m10 6V6M19 42v-6m10 6v-6M6 19h6m-6 10h6m24-10h6m-6 10h6"/>
+                                </svg>
+                                <h3>Оборудование</h3><p>Какие вычислительные мощности потребуются.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>Представьте, что нам дали несколько способов решить одну задачу. Оценка ресурсов помогает сравнить их заранее. Если затраты у нескольких алгоритмов близки, выбор зависит от других условий. Для начала договоримся, какие операции доступны и чем измерять их стоимость.</p>
+                </aside>
+            </section>
+
+            <section class="slide fx analysis-slide analysis-intro" id="ram-model" data-slide="4">
+                <div class="fx-wrap">
+                    <h2 class="fx-h" data-rv>Как и на чём проводить анализ?</h2>
+                    <div class="fx-body">
+                        <div class="ram-intro">
+                            <div class="ram-copy">
+                                <p class="intro-lead" data-rv>Чтобы сравнивать алгоритмы независимо от оборудования, используем «воображаемый компьютер» — <strong>модель RAM</strong>.</p>
+                                <p data-rv><span lang="en">Random-Access Machine</span> — машина с произвольным доступом к памяти. Процессор обращается к ячейке сразу по её адресу.</p>
+                                <p class="ram-source" data-rv><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/477c78e0af2df61fa205bcc6cb613ceb_MIT6_006S20_lec1.pdf#page=3" target="_blank" rel="noopener">Модель Word-RAM в конспекте MIT ↗</a></p>
+                            </div>
+                            <svg class="ram-schematic" viewBox="0 0 680 400" data-rv="right" role="img" aria-labelledby="ram-schematic-title">
+                                <title id="ram-schematic-title">Процессор обращается сразу к ячейке памяти 03</title>
+                                <rect x="28" y="154" width="211" height="90" rx="8"/>
+                                <text x="133" y="200" class="ram-schematic-label">Процессор</text>
+                                <text x="540" y="43" class="ram-schematic-label">Память</text>
+                                <rect x="434" y="70" width="212" height="64" rx="6"/>
+                                <rect x="434" y="144" width="212" height="64" rx="6"/>
+                                <rect x="434" y="218" width="212" height="64" rx="6"/>
+                                <rect x="434" y="292" width="212" height="64" rx="6" class="ram-schematic-cell"/>
+                                <text x="540" y="103">00</text><text x="540" y="177">01</text>
+                                <text x="540" y="251">02</text><text x="540" y="325" class="ram-schematic-address">03</text>
+                                <path class="ram-schematic-route" d="M239 199H327V324H431m-12-11 12 11-12 11"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>С этой моделью можно обсуждать работу алгоритма без привязки к конкретному процессору. На схеме процессор обращается к ячейке по адресу 03 напрямую, без просмотра предыдущих ячеек.</p>
+                </aside>
+            </section>
+
+            <section class="slide fx analysis-slide analysis-intro" id="ram-rules" data-slide="5">
+                <div class="fx-wrap">
+                    <h2 class="fx-h" data-rv>Пять правил модели RAM</h2>
+                    <div class="fx-body">
+                        <div class="ram-rules" data-demo="ram-rules" data-rv>
+                            <details name="ram-rule">
+                                <summary>Один процессор</summary>
+                                <div class="ram-rule-panel">
+                                    <p>Команды выполняются последовательно. Каждая следующая команда ждёт, пока завершится предыдущая.</p>
+                                    <div class="ram-rule-demo">
+                                        <div class="ram-command-chain">
+                                            <span>Загрузка</span><span aria-hidden="true">→</span>
+                                            <span>Сложение</span><span aria-hidden="true">→</span><span>Запись</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </details>
+                            <details name="ram-rule">
+                                <summary>Элементарные команды</summary>
+                                <div class="ram-rule-panel">
+                                    <p>Арифметика, перенос данных и управление потоком состоят из команд с фиксированной стоимостью. Для сортировки нужно выполнить целую последовательность команд.</p>
+                                    <div class="ram-rule-demo">
+                                        <div class="ram-calc"><span>7 + 5</span><span class="ram-calc-result">= <b>12</b></span></div>
+                                        <span class="ram-demo-caption">Одна команда сложения</span>
+                                    </div>
+                                </div>
+                            </details>
+                            <details name="ram-rule">
+                                <summary>Машинное слово</summary>
+                                <div class="ram-rule-panel">
+                                    <p>Целые числа и числа с плавающей точкой занимают ограниченное число бит. Для адресов предполагаем <var>c lg n</var> бит при конечном <var>c ≥ 1</var>. Это даёт доступ к <var>n</var> элементам и ограничивает объём данных в одном слове.</p>
+                                    <div class="ram-rule-demo">
+                                        <div class="ram-addresses" data-seq>
+                                            <span>000</span><span>001</span><span>010</span><span>011</span>
+                                            <span>100</span><span>101</span><span>110</span><span>111</span>
+                                        </div>
+                                        <span class="ram-demo-caption">3 бита → 8 адресов</span>
+                                    </div>
+                                </div>
+                            </details>
+                            <details name="ram-rule">
+                                <summary>Возведение в степень</summary>
+                                <div class="ram-rule-panel">
+                                    <p>В общем случае <var>x<sup>y</sup></var> требует нескольких шагов. Для малого целого <var>k ≥ 0</var> число <var>2<sup>k</sup></var> можно получить сдвигом на <var>k</var> бит влево, если результат помещается в слово.</p>
+                                    <div class="ram-rule-demo">
+                                        <div class="ram-shift" role="img" aria-label="Сдвигаем 0001 на три позиции влево и получаем 1000">
+                                            <div class="ram-bits" aria-hidden="true"><span>0</span><span>0</span><span>0</span><b>1</b></div>
+                                            <span aria-hidden="true">→</span>
+                                            <div class="ram-bits ram-shift-result" aria-hidden="true"><b>1</b><span>0</span><span>0</span><span>0</span></div>
+                                        </div>
+                                        <span class="ram-demo-caption"><code>1 &lt;&lt; 3 = 8</code></span>
+                                    </div>
+                                </div>
+                            </details>
+                            <details name="ram-rule">
+                                <summary>Упрощённая память</summary>
+                                <div class="ram-rule-panel">
+                                    <p>Модель опускает кэш и виртуальную память. Чтение по любому адресу имеет одинаковую стоимость, поэтому проще оценить рост затрат.</p>
+                                    <div class="ram-rule-demo">
+                                        <div class="ram-memory-example">
+                                            <div><span>Ячейка 00</span><i aria-hidden="true"></i><b>1 шаг</b></div>
+                                            <div><span>Ячейка 95</span><i aria-hidden="true"></i><b>1 шаг</b></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>Арифметические команды включают сложение, вычитание, умножение, деление, остаток и округление. Перенос данных — загрузку, запись и копирование. Управление потоком — условия, переходы, вызов подпрограммы и возврат. Стоимости разных инструкций могут различаться, каждая из них фиксирована. Если считать сортировку встроенной командой, сравнения и записи исчезнут из оценки.</p>
+                    <p>Чтобы различать n адресов, нужно как минимум ⌈lg n⌉ бит. Например, три бита дают восемь адресов, от 000 до 111. При этом конечность c не позволяет сложить произвольно большой объём данных в одно машинное слово и обработать его одной операцией.</p>
+                    <p>При сдвиге 0001 на три позиции влево получаем 1000, двоичную запись числа 8. Именно так вычисление 2³ может уложиться в одну машинную команду.</p>
+                    <p>RAM помогает понять, как объём работы растёт с размером входа. На реальном компьютере кэш и виртуальная память могут существенно влиять на измеренное время.</p>
+                </aside>
+            </section>
+
+            <section class="slide fx analysis-slide analysis-intro" id="insertion-analysis" data-slide="6">
+                <div class="fx-wrap">
+                    <h2 class="fx-h" data-rv>Перед тем как начать</h2>
+                    <div class="fx-body">
+                        <div class="insertion-measure">
+                            <div class="measure-panel">
+                                <h3 data-rv>Что измеряем на входе?</h3>
+                                <div class="measure-examples">
+                                    <div data-viz-reveal>
+                                        <strong>Число элементов</strong>
+                                        <span>Сортировка</span>
+                                    </div>
+                                    <div data-viz-reveal>
+                                        <strong>Суммарное число бит</strong>
+                                        <span>Умножение больших чисел</span>
+                                    </div>
+                                    <div data-viz-reveal>
+                                        <strong>Число вершин и рёбер</strong>
+                                        <span>Задача на графе</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="measure-panel measure-cost">
+                                <h3 data-rv>Что считаем одним шагом?</h3>
+                                <p data-rv>Время измеряем элементарными шагами. Одному выполнению строки псевдокода назначаем фиксированную стоимость <var>c<sub>i</sub></var>, если в ней фиксированное число таких шагов.</p>
+                                <div class="measure-code" data-viz-reveal aria-label="Пример стоимости строк псевдокода">
+                                    <div><code>key ← A[j]</code><strong>c<sub>2</sub></strong></div>
+                                    <div><code>// ключ для вставки</code><strong>0</strong></div>
+                                </div>
+                                <p class="analysis-note" data-rv>Вклад строки = её стоимость × число выполнений.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>Для сортировки n = A.length. Даже два массива одинаковой длины могут потребовать разного числа шагов. В примере с умножением двоичные записи занимают 4 и 3 бита. Суммарный размер входа равен 7 битам. Для графа размер задаёт пара чисел |V| и |E|.</p>
+                    <p>Для i-й строки псевдокода обозначаем стоимость одного выполнения через cᵢ. Комментарии не выполняются, поэтому стоят 0. Суммарное время — сумма вкладов всех строк. Вызов подпрограммы имеет отдельную стоимость, а работу внутри неё учитываем дополнительно.</p>
+                    <p>Для памяти важно, сколько данных храним одновременно. Одна и та же область памяти может переиспользоваться на каждом проходе.</p>
+                </aside>
+            </section>
+
+            <section class="slide fx analysis-slide" id="insertion-cost" data-slide="7">
+                <div class="fx-wrap">
+                    <h2 class="fx-h" data-rv>Анализируем сортировку вставкой</h2>
+                    <div class="fx-body">
+                        <div class="cost-comparison" data-rv>
+                            <div>
+                                <h3 class="cost-heading"><code>INSERTION-SORT(A)</code></h3>
+                                <ol class="cost-code" role="list" aria-label="Псевдокод сортировки вставкой">
+                                    <li tabindex="0" data-cost-row="1"><span class="cost-line-number" aria-hidden="true">1</span><code><b>for</b> j = 2 to A.length</code></li>
+                                    <li tabindex="0" data-cost-row="2"><span class="cost-line-number" aria-hidden="true">2</span><code>key ← A[j]</code></li>
+                                    <li tabindex="0" data-cost-row="3"><span class="cost-line-number" aria-hidden="true">3</span><code class="cost-comment">// Вставка в отсортированную A[1…j−1]</code></li>
+                                    <li tabindex="0" data-cost-row="4"><span class="cost-line-number" aria-hidden="true">4</span><code>i ← j − 1</code></li>
+                                    <li tabindex="0" data-cost-row="5"><span class="cost-line-number" aria-hidden="true">5</span><code><b>while</b> i &gt; 0 и A[i] &gt; key</code></li>
+                                    <li tabindex="0" data-cost-row="6"><span class="cost-line-number" aria-hidden="true">6</span><code>A[i + 1] ← A[i]</code></li>
+                                    <li tabindex="0" data-cost-row="7"><span class="cost-line-number" aria-hidden="true">7</span><code>i ← i − 1</code></li>
+                                    <li tabindex="0" data-cost-row="8"><span class="cost-line-number" aria-hidden="true">8</span><code>A[i + 1] ← key</code></li>
+                                </ol>
+                            </div>
+                            <table class="cost-table" aria-label="Стоимость и число выполнений строк">
+                                <thead>
+                                    <tr><th scope="col">№</th><th scope="col">Стоимость</th><th scope="col">Сколько раз выполняется</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr tabindex="0" data-cost-row="1"><th scope="row">1</th><td><math><msub><mi>c</mi><mn>1</mn></msub></math></td><td><math><mi>n</mi></math></td></tr>
+                                    <tr tabindex="0" data-cost-row="2"><th scope="row">2</th><td><math><msub><mi>c</mi><mn>2</mn></msub></math></td><td><math><mi>n</mi><mo>−</mo><mn>1</mn></math></td></tr>
+                                    <tr tabindex="0" data-cost-row="3"><th scope="row">3</th><td><math><mn>0</mn></math></td><td><math><mi>n</mi><mo>−</mo><mn>1</mn></math></td></tr>
+                                    <tr tabindex="0" data-cost-row="4"><th scope="row">4</th><td><math><msub><mi>c</mi><mn>4</mn></msub></math></td><td><math><mi>n</mi><mo>−</mo><mn>1</mn></math></td></tr>
+                                    <tr tabindex="0" data-cost-row="5">
+                                        <th scope="row">5</th><td><math><msub><mi>c</mi><mn>5</mn></msub></math></td>
+                                        <td><math><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>2</mn></mrow><mi>n</mi></msubsup><msub><mi>t</mi><mi>j</mi></msub></math></td>
+                                    </tr>
+                                    <tr tabindex="0" data-cost-row="6">
+                                        <th scope="row">6</th><td><math><msub><mi>c</mi><mn>6</mn></msub></math></td>
+                                        <td><math><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>2</mn></mrow><mi>n</mi></msubsup><mo>(</mo><msub><mi>t</mi><mi>j</mi></msub><mo>−</mo><mn>1</mn><mo>)</mo></math></td>
+                                    </tr>
+                                    <tr tabindex="0" data-cost-row="7">
+                                        <th scope="row">7</th><td><math><msub><mi>c</mi><mn>7</mn></msub></math></td>
+                                        <td><math><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>2</mn></mrow><mi>n</mi></msubsup><mo>(</mo><msub><mi>t</mi><mi>j</mi></msub><mo>−</mo><mn>1</mn><mo>)</mo></math></td>
+                                    </tr>
+                                    <tr tabindex="0" data-cost-row="8"><th scope="row">8</th><td><math><msub><mi>c</mi><mn>8</mn></msub></math></td><td><math><mi>n</mi><mo>−</mo><mn>1</mn></math></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>Проверка внешнего цикла выполняется n раз, включая последнюю неудачную проверку. Тело внешнего цикла выполняется n − 1 раз. На проходе j из tⱼ проверок while одна завершает цикл, поэтому сдвиг и уменьшение i выполняются tⱼ − 1 раз.</p>
+                </aside>
+            </section>
+
+            <section class="slide fx analysis-slide" id="insertion-time" data-slide="8">
+                <div class="fx-wrap">
+                    <h2 class="fx-h" data-rv>Общая формула времени работы <math><mi>T</mi><mo>(</mo><mi>n</mi><mo>)</mo></math></h2>
+                    <p class="analysis-lead" data-rv>Каждое слагаемое — стоимость строки <var>c<sub>i</sub></var>, умноженная на число её выполнений.</p>
+                    <div class="fx-body">
+                        <div class="cost-comparison cost-stacked" data-rv>
+                            <div class="time-formula" role="group" aria-label="Общая формула времени работы">
+                                <math class="time-operator"><mi>T</mi><mo>(</mo><mi>n</mi><mo>)</mo><mo>=</mo></math>
+                                <span class="time-term" tabindex="0" data-cost-row="1"><math><msub><mi>c</mi><mn>1</mn></msub><mi>n</mi></math></span>
+                                <span class="time-operator">+</span>
+                                <span class="time-term" tabindex="0" data-cost-row="2"><math><msub><mi>c</mi><mn>2</mn></msub><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></math></span>
+                                <span class="time-operator">+</span>
+                                <span class="time-term" tabindex="0" data-cost-row="4"><math><msub><mi>c</mi><mn>4</mn></msub><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></math></span>
+                                <span class="time-operator">+</span>
+                                <span class="time-term" tabindex="0" data-cost-row="5"><math><msub><mi>c</mi><mn>5</mn></msub><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>2</mn></mrow><mi>n</mi></msubsup><msub><mi>t</mi><mi>j</mi></msub></math></span>
+                                <span class="time-operator">+</span>
+                                <span class="time-term" tabindex="0" data-cost-row="6"><math><msub><mi>c</mi><mn>6</mn></msub><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>2</mn></mrow><mi>n</mi></msubsup><mo>(</mo><msub><mi>t</mi><mi>j</mi></msub><mo>−</mo><mn>1</mn><mo>)</mo></math></span>
+                                <span class="time-operator">+</span>
+                                <span class="time-term" tabindex="0" data-cost-row="7"><math><msub><mi>c</mi><mn>7</mn></msub><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>2</mn></mrow><mi>n</mi></msubsup><mo>(</mo><msub><mi>t</mi><mi>j</mi></msub><mo>−</mo><mn>1</mn><mo>)</mo></math></span>
+                                <span class="time-operator">+</span>
+                                <span class="time-term" tabindex="0" data-cost-row="8"><math><msub><mi>c</mi><mn>8</mn></msub><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></math></span>
+                            </div>
+                            <div data-insertion-pseudocode>
+                                <h3 class="cost-heading"><code>INSERTION-SORT(A)</code></h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>Умножаем каждую стоимость из таблицы на число повторов и складываем вклады. Комментарий имеет нулевую стоимость. Суммы от j = 2 до n учитывают разное число проверок и сдвигов на каждом проходе.</p>
+                </aside>
+            </section>
+
+            <section class="slide fx analysis-slide" id="insertion-best" data-slide="9">
+                <div class="fx-wrap">
+                    <h2 class="fx-h" data-rv>Лучший случай: массив уже отсортирован</h2>
+                    <p class="analysis-lead" data-rv>Для массива <code>[1, 2, 3, 4, 5]</code> условие <code>while</code> сразу ложно. На проходе <math><mi>j</mi></math> одна проверка, сдвигов нет.</p>
+                    <div class="fx-body">
+                        <div class="cost-comparison" data-rv>
+                            <div data-insertion-pseudocode data-skipped-rows="6 7">
+                                <h3 class="cost-heading"><code>INSERTION-SORT(A)</code></h3>
+                            </div>
+                            <table class="cost-table case-counts" aria-label="Стоимость строк в лучшем случае">
+                                <thead>
+                                    <tr><th scope="col">№</th><th scope="col">Цена</th><th scope="col">Повторы</th><th scope="col">Вклад</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr tabindex="0" data-cost-row="1"><th scope="row">1</th><td><math><msub><mi>c</mi><mn>1</mn></msub></math></td><td><math><mi>n</mi></math></td><td><math><msub><mi>c</mi><mn>1</mn></msub><mi>n</mi></math></td></tr>
+                                    <tr tabindex="0" data-cost-row="2"><th scope="row">2</th><td><math><msub><mi>c</mi><mn>2</mn></msub></math></td><td><math><mi>n</mi><mo>−</mo><mn>1</mn></math></td><td><math><msub><mi>c</mi><mn>2</mn></msub><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></math></td></tr>
+                                    <tr tabindex="0" data-cost-row="3"><th scope="row">3</th><td><math><mn>0</mn></math></td><td><math><mi>n</mi><mo>−</mo><mn>1</mn></math></td><td><math><mn>0</mn></math></td></tr>
+                                    <tr tabindex="0" data-cost-row="4"><th scope="row">4</th><td><math><msub><mi>c</mi><mn>4</mn></msub></math></td><td><math><mi>n</mi><mo>−</mo><mn>1</mn></math></td><td><math><msub><mi>c</mi><mn>4</mn></msub><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></math></td></tr>
+                                    <tr tabindex="0" data-cost-row="5"><th scope="row">5</th><td><math><msub><mi>c</mi><mn>5</mn></msub></math></td><td><math><mi>n</mi><mo>−</mo><mn>1</mn></math></td><td><math><msub><mi>c</mi><mn>5</mn></msub><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></math></td></tr>
+                                    <tr tabindex="0" data-cost-row="6" class="cost-skipped"><th scope="row">6</th><td><math><msub><mi>c</mi><mn>6</mn></msub></math></td><td><math><mn>0</mn></math></td><td><math><mn>0</mn></math></td></tr>
+                                    <tr tabindex="0" data-cost-row="7" class="cost-skipped"><th scope="row">7</th><td><math><msub><mi>c</mi><mn>7</mn></msub></math></td><td><math><mn>0</mn></math></td><td><math><mn>0</mn></math></td></tr>
+                                    <tr tabindex="0" data-cost-row="8"><th scope="row">8</th><td><math><msub><mi>c</mi><mn>8</mn></msub></math></td><td><math><mi>n</mi><mo>−</mo><mn>1</mn></math></td><td><math><msub><mi>c</mi><mn>8</mn></msub><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></math></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>На каждом проходе j сосед слева меньше или равен ключу. Условие while проверяется один раз, строки 6 и 7 пропускаются. Для уже отсортированного массива это справедливо и при равных ключах.</p>
+                </aside>
+            </section>
+
+            <section class="slide fx analysis-slide" id="insertion-best-time" data-slide="10">
+                <div class="fx-wrap">
+                    <h2 class="fx-h" data-rv>Формула времени в лучшем случае</h2>
+                    <p class="analysis-lead" data-rv>Подставляем <math><msub><mi>t</mi><mi>j</mi></msub><mo>=</mo><mn>1</mn></math>. Выносим <math><mi>n</mi></math> и собираем свободные слагаемые.</p>
+                    <div class="fx-body formula-body">
+                        <div class="time-formula" data-rv>
+                            <math>
+                                <mi>T</mi><mo>(</mo><mi>n</mi><mo>)</mo><mo>=</mo>
+                                <mo>(</mo><msub><mi>c</mi><mn>1</mn></msub><mo>+</mo><msub><mi>c</mi><mn>2</mn></msub><mo>+</mo><msub><mi>c</mi><mn>4</mn></msub><mo>+</mo><msub><mi>c</mi><mn>5</mn></msub><mo>+</mo><msub><mi>c</mi><mn>8</mn></msub><mo>)</mo><mi>n</mi>
+                                <mo>−</mo>
+                                <mo>(</mo><msub><mi>c</mi><mn>2</mn></msub><mo>+</mo><msub><mi>c</mi><mn>4</mn></msub><mo>+</mo><msub><mi>c</mi><mn>5</mn></msub><mo>+</mo><msub><mi>c</mi><mn>8</mn></msub><mo>)</mo>
+                            </math>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>При tⱼ = 1 сумма проверок равна n − 1, а суммы tⱼ − 1 равны нулю. Получаем c₁n плюс (c₂ + c₄ + c₅ + c₈)(n − 1). Раскрываем скобки и группируем члены.</p>
+                </aside>
+            </section>
+
+            <section class="slide fx analysis-slide" id="insertion-linear" data-slide="11">
+                <div class="fx-wrap">
+                    <h2 class="fx-h" data-rv>Линейное время в лучшем случае</h2>
+                    <div class="fx-body">
+                        <div class="case-growth">
+                            <p class="case-equation" data-rv>
+                                <math><mi>T</mi><mo>(</mo><mi>n</mi><mo>)</mo><mo>=</mo></math>
+                                <span class="coefficient">
+                                    <button type="button" aria-label="Коэффициент a" aria-describedby="linear-a"><math><mi>a</mi></math></button>
+                                    <span class="coefficient-tip" id="linear-a" role="tooltip"><math><mi>a</mi><mo>=</mo><msub><mi>c</mi><mn>1</mn></msub><mo>+</mo><msub><mi>c</mi><mn>2</mn></msub><mo>+</mo><msub><mi>c</mi><mn>4</mn></msub><mo>+</mo><msub><mi>c</mi><mn>5</mn></msub><mo>+</mo><msub><mi>c</mi><mn>8</mn></msub></math></span>
+                                </span>
+                                <math><mi>n</mi><mo>+</mo></math>
+                                <span class="coefficient">
+                                    <button type="button" aria-label="Коэффициент b" aria-describedby="linear-b"><math><mi>b</mi></math></button>
+                                    <span class="coefficient-tip" id="linear-b" role="tooltip"><math><mi>b</mi><mo>=</mo><mo>−</mo><mo>(</mo><msub><mi>c</mi><mn>2</mn></msub><mo>+</mo><msub><mi>c</mi><mn>4</mn></msub><mo>+</mo><msub><mi>c</mi><mn>5</mn></msub><mo>+</mo><msub><mi>c</mi><mn>8</mn></msub><mo>)</mo></math></span>
+                                </span>
+                            </p>
+                            <figure class="case-chart" data-rv>
+                                <svg viewBox="0 0 885 420" role="img" aria-labelledby="best-chart-title">
+                                    <title id="best-chart-title">Линейный рост. При n = 5 время равно 21, при n = 10 равно 46.</title>
+                                    <g class="case-chart-grid">
+                                        <path d="M92 356H822"/><text x="73" y="356" text-anchor="end">0</text>
+                                        <path d="M92 298.4H822"/><text x="73" y="298.4" text-anchor="end">10</text>
+                                        <path d="M92 240.8H822"/><text x="73" y="240.8" text-anchor="end">20</text>
+                                        <path d="M92 183.20000000000002H822"/><text x="73" y="183.20000000000002" text-anchor="end">30</text>
+                                        <path d="M92 125.6H822"/><text x="73" y="125.6" text-anchor="end">40</text>
+                                        <path d="M92 68H822"/><text x="73" y="68" text-anchor="end">50</text>
+                                        <text x="92" y="389" text-anchor="middle">0</text>
+                                        <text x="238" y="389" text-anchor="middle">2</text>
+                                        <text x="384" y="389" text-anchor="middle">4</text>
+                                        <text x="530" y="389" text-anchor="middle">6</text>
+                                        <text x="676" y="389" text-anchor="middle">8</text>
+                                        <text x="822" y="389" text-anchor="middle">10</text>
+                                    </g>
+                                    <path class="case-chart-axis" d="M92 58V356H837"/>
+                                    <text class="case-chart-axis-label" x="92" y="30" text-anchor="middle">T(n)</text>
+                                    <text class="case-chart-axis-label" x="856" y="357" text-anchor="middle">n</text>
+                                    <path class="case-chart-curve" pathLength="1" d="M165 350.24 L183.25 343.04 L201.5 335.84 L219.75 328.64 L238 321.44 L256.25 314.24 L274.5 307.04 L292.75 299.84 L311 292.64 L329.25 285.44 L347.5 278.24 L365.75 271.04 L384 263.84 L402.25 256.64 L420.5 249.44 L438.75 242.24 L457 235.04 L475.25 227.84 L493.5 220.64 L511.75 213.44 L530 206.24 L548.25 199.04 L566.5 191.84 L584.75 184.64 L603 177.44 L621.25 170.24 L639.5 163.04 L657.75 155.84 L676 148.64 L694.25 141.44 L712.5 134.24 L730.75 127.04 L749 119.84 L767.25 112.64 L785.5 105.44 L803.75 98.24 L822 91.04"/>
+                                    <g class="case-chart-points">
+                                        <path d="M457 235.04V356"/>
+                                        <circle cx="457" cy="235.04" r="6"/><text x="445" y="219.04" text-anchor="end">21</text>
+                                        <circle cx="822" cy="91.04" r="6"/><text x="812" y="73.04" text-anchor="end">46</text>
+                                    </g>
+                                </svg>
+                                <figcaption class="analysis-note">Пример при единичной стоимости команд&nbsp;·&nbsp;<math><mi>T</mi><mo>(</mo><mi>n</mi><mo>)</mo><mo>=</mo><mn>5</mn><mi>n</mi><mo>−</mo><mn>4</mn></math></figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>Вторая скобка вместе со знаком минус даёт коэффициент b. Если b не равен нулю, точное удвоение n не приводит к точному удвоению T(n). На больших входах вклад постоянного члена становится малым, а отношение приближается к двум.</p>
+                </aside>
+            </section>
+
+            <section class="slide fx analysis-slide" id="insertion-worst" data-slide="12">
+                <div class="fx-wrap">
+                    <h2 class="fx-h" data-rv>Худший случай: массив в порядке убывания</h2>
+                    <p class="analysis-lead" data-rv>Для массива <code>[5, 4, 3, 2, 1]</code> на проходе <math><mi>j</mi></math> выполняются <math><mi>j</mi></math> проверок и <math><mi>j</mi><mo>−</mo><mn>1</mn></math> сдвигов. Последняя проверка обнаруживает <math><mi>i</mi><mo>=</mo><mn>0</mn></math>.</p>
+                    <div class="fx-body">
+                        <div class="cost-comparison" data-rv>
+                            <div data-insertion-pseudocode>
+                                <h3 class="cost-heading"><code>INSERTION-SORT(A)</code></h3>
+                            </div>
+                            <table class="cost-table case-counts" aria-label="Стоимость строк в худшем случае">
+                                <thead>
+                                    <tr><th scope="col">№</th><th scope="col">Цена</th><th scope="col">Повторы</th><th scope="col">Вклад</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr tabindex="0" data-cost-row="1"><th scope="row">1</th><td><math><msub><mi>c</mi><mn>1</mn></msub></math></td><td><math><mi>n</mi></math></td><td><math><msub><mi>c</mi><mn>1</mn></msub><mi>n</mi></math></td></tr>
+                                    <tr tabindex="0" data-cost-row="2"><th scope="row">2</th><td><math><msub><mi>c</mi><mn>2</mn></msub></math></td><td><math><mi>n</mi><mo>−</mo><mn>1</mn></math></td><td><math><msub><mi>c</mi><mn>2</mn></msub><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></math></td></tr>
+                                    <tr tabindex="0" data-cost-row="3"><th scope="row">3</th><td><math><mn>0</mn></math></td><td><math><mi>n</mi><mo>−</mo><mn>1</mn></math></td><td><math><mn>0</mn></math></td></tr>
+                                    <tr tabindex="0" data-cost-row="4"><th scope="row">4</th><td><math><msub><mi>c</mi><mn>4</mn></msub></math></td><td><math><mi>n</mi><mo>−</mo><mn>1</mn></math></td><td><math><msub><mi>c</mi><mn>4</mn></msub><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></math></td></tr>
+                                    <tr tabindex="0" data-cost-row="5"><th scope="row">5</th><td><math><msub><mi>c</mi><mn>5</mn></msub></math></td><td><math><mfrac><mrow><mi>n</mi><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac><mo>−</mo><mn>1</mn></math></td><td><math><msub><mi>c</mi><mn>5</mn></msub><mo>(</mo><mfrac><mrow><mi>n</mi><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac><mo>−</mo><mn>1</mn><mo>)</mo></math></td></tr>
+                                    <tr tabindex="0" data-cost-row="6"><th scope="row">6</th><td><math><msub><mi>c</mi><mn>6</mn></msub></math></td><td><math><mfrac><mrow><mi>n</mi><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><msub><mi>c</mi><mn>6</mn></msub><mfrac><mrow><mi>n</mi><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac></math></td></tr>
+                                    <tr tabindex="0" data-cost-row="7"><th scope="row">7</th><td><math><msub><mi>c</mi><mn>7</mn></msub></math></td><td><math><mfrac><mrow><mi>n</mi><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><msub><mi>c</mi><mn>7</mn></msub><mfrac><mrow><mi>n</mi><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac></math></td></tr>
+                                    <tr tabindex="0" data-cost-row="8"><th scope="row">8</th><td><math><msub><mi>c</mi><mn>8</mn></msub></math></td><td><math><mi>n</mi><mo>−</mo><mn>1</mn></math></td><td><math><msub><mi>c</mi><mn>8</mn></msub><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></math></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>При строгом убывании каждый новый ключ меньше всех предыдущих. На j = 2 есть один сдвиг и две проверки, на j = 3 — два сдвига и три проверки. На произвольном проходе j проверок и j − 1 сдвигов. Последняя проверка завершает цикл при i = 0.</p>
+                </aside>
+            </section>
+
+            <section class="slide fx analysis-slide" id="insertion-worst-time" data-slide="13">
+                <div class="fx-wrap">
+                    <h2 class="fx-h" data-rv>Формула времени в худшем случае</h2>
+                    <div class="fx-body formula-body">
+                        <div class="time-formula" data-rv>
+                            <math>
+                                <mi>T</mi><mo>(</mo><mi>n</mi><mo>)</mo><mo>=</mo>
+                                <mo>(</mo><mfrac><mrow><msub><mi>c</mi><mn>5</mn></msub><mo>+</mo><msub><mi>c</mi><mn>6</mn></msub><mo>+</mo><msub><mi>c</mi><mn>7</mn></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo><msup><mi>n</mi><mn>2</mn></msup>
+                                <mo>+</mo>
+                                <mo>(</mo><msub><mi>c</mi><mn>1</mn></msub><mo>+</mo><msub><mi>c</mi><mn>2</mn></msub><mo>+</mo><msub><mi>c</mi><mn>4</mn></msub><mo>+</mo><mfrac><mrow><msub><mi>c</mi><mn>5</mn></msub><mo>−</mo><msub><mi>c</mi><mn>6</mn></msub><mo>−</mo><msub><mi>c</mi><mn>7</mn></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><msub><mi>c</mi><mn>8</mn></msub><mo>)</mo><mi>n</mi>
+                                <mo>−</mo>
+                                <mo>(</mo><msub><mi>c</mi><mn>2</mn></msub><mo>+</mo><msub><mi>c</mi><mn>4</mn></msub><mo>+</mo><msub><mi>c</mi><mn>5</mn></msub><mo>+</mo><msub><mi>c</mi><mn>8</mn></msub><mo>)</mo>
+                            </math>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>Сумма j от 2 до n равна n(n + 1)/2 − 1. Сумма j − 1 даёт 1 + 2 + … + (n − 1) = n(n − 1)/2. После подстановки раскрываем скобки и собираем коэффициенты при n², n и свободный член.</p>
+                </aside>
+            </section>
+
+            <section class="slide fx analysis-slide" id="insertion-quadratic" data-slide="14">
+                <div class="fx-wrap">
+                    <h2 class="fx-h" data-rv>Квадратичное время в худшем случае</h2>
+                    <div class="fx-body">
+                        <div class="case-growth">
+                            <p class="case-equation" data-rv>
+                                <math><mi>T</mi><mo>(</mo><mi>n</mi><mo>)</mo><mo>=</mo></math>
+                                <span class="coefficient">
+                                    <button type="button" aria-label="Коэффициент a" aria-describedby="quadratic-a"><math><mi>a</mi></math></button>
+                                    <span class="coefficient-tip" id="quadratic-a" role="tooltip"><math><mi>a</mi><mo>=</mo><mfrac><mrow><msub><mi>c</mi><mn>5</mn></msub><mo>+</mo><msub><mi>c</mi><mn>6</mn></msub><mo>+</mo><msub><mi>c</mi><mn>7</mn></msub></mrow><mrow><mn>2</mn></mrow></mfrac></math></span>
+                                </span>
+                                <math><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo></math>
+                                <span class="coefficient">
+                                    <button type="button" aria-label="Коэффициент b" aria-describedby="quadratic-b"><math><mi>b</mi></math></button>
+                                    <span class="coefficient-tip" id="quadratic-b" role="tooltip"><math><mi>b</mi><mo>=</mo><msub><mi>c</mi><mn>1</mn></msub><mo>+</mo><msub><mi>c</mi><mn>2</mn></msub><mo>+</mo><msub><mi>c</mi><mn>4</mn></msub><mo>+</mo><mfrac><mrow><msub><mi>c</mi><mn>5</mn></msub><mo>−</mo><msub><mi>c</mi><mn>6</mn></msub><mo>−</mo><msub><mi>c</mi><mn>7</mn></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><msub><mi>c</mi><mn>8</mn></msub></math></span>
+                                </span>
+                                <math><mi>n</mi><mo>+</mo></math>
+                                <span class="coefficient">
+                                    <button type="button" aria-label="Коэффициент c" aria-describedby="quadratic-c"><math><mi>c</mi></math></button>
+                                    <span class="coefficient-tip" id="quadratic-c" role="tooltip"><math><mi>c</mi><mo>=</mo><mo>−</mo><mo>(</mo><msub><mi>c</mi><mn>2</mn></msub><mo>+</mo><msub><mi>c</mi><mn>4</mn></msub><mo>+</mo><msub><mi>c</mi><mn>5</mn></msub><mo>+</mo><msub><mi>c</mi><mn>8</mn></msub><mo>)</mo></math></span>
+                                </span>
+                            </p>
+                            <figure class="case-chart" data-rv>
+                                <svg viewBox="0 0 885 420" role="img" aria-labelledby="worst-chart-title">
+                                    <title id="worst-chart-title">Квадратичный рост. При n = 5 время равно 51, при n = 10 равно 181.</title>
+                                    <g class="case-chart-grid">
+                                        <path d="M92 356H822"/><text x="73" y="356" text-anchor="end">0</text>
+                                        <path d="M92 284H822"/><text x="73" y="284" text-anchor="end">50</text>
+                                        <path d="M92 212H822"/><text x="73" y="212" text-anchor="end">100</text>
+                                        <path d="M92 140H822"/><text x="73" y="140" text-anchor="end">150</text>
+                                        <path d="M92 68H822"/><text x="73" y="68" text-anchor="end">200</text>
+                                        <text x="92" y="389" text-anchor="middle">0</text>
+                                        <text x="238" y="389" text-anchor="middle">2</text>
+                                        <text x="384" y="389" text-anchor="middle">4</text>
+                                        <text x="530" y="389" text-anchor="middle">6</text>
+                                        <text x="676" y="389" text-anchor="middle">8</text>
+                                        <text x="822" y="389" text-anchor="middle">10</text>
+                                    </g>
+                                    <path class="case-chart-axis" d="M92 58V356H837"/>
+                                    <text class="case-chart-axis-label" x="92" y="30" text-anchor="middle">T(n)</text>
+                                    <text class="case-chart-axis-label" x="856" y="357" text-anchor="middle">n</text>
+                                    <path class="case-chart-curve" pathLength="1" d="M165 354.56 L183.25 352.08 L201.5 349.34 L219.75 346.32 L238 343.04 L256.25 339.49 L274.5 335.66 L292.75 331.56 L311 327.2 L329.25 322.56 L347.5 317.66 L365.75 312.49 L384 307.04 L402.25 301.32 L420.5 295.34 L438.75 289.09 L457 282.56 L475.25 275.76 L493.5 268.7 L511.75 261.37 L530 253.76 L548.25 245.88 L566.5 237.74 L584.75 229.32 L603 220.64 L621.25 211.69 L639.5 202.46 L657.75 192.97 L676 183.2 L694.25 173.16 L712.5 162.86 L730.75 152.28 L749 141.44 L767.25 130.33 L785.5 118.94 L803.75 107.28 L822 95.36"/>
+                                    <g class="case-chart-points">
+                                        <path d="M457 282.56V356"/>
+                                        <circle cx="457" cy="282.56" r="6"/><text x="445" y="266.56" text-anchor="end">51</text>
+                                        <circle cx="822" cy="95.36" r="6"/><text x="812" y="77.36" text-anchor="end">181</text>
+                                    </g>
+                                </svg>
+                                <figcaption class="analysis-note">Пример при единичной стоимости команд&nbsp;·&nbsp;<math><mi>T</mi><mo>(</mo><mi>n</mi><mo>)</mo><mo>=</mo><mn>1,5</mn><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>3,5</mn><mi>n</mi><mo>−</mo><mn>4</mn></math></figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>При положительных стоимостях команд коэффициент a больше нуля. На больших входах вклад n² определяет рост. Если увеличить n в десять раз, отношение времён стремится к ста.</p>
+                </aside>
+            </section>
+
+            <section class="slide fx analysis-slide" id="why-worst-case" data-slide="15">
+                <div class="fx-wrap">
+                    <h2 class="fx-h" data-rv>Почему смотрим худший результат?</h2>
+                    <div class="fx-body">
+                        <div class="worst-reasons">
+                            <div data-viz-reveal>
+                                <h3>Гарантия сверху</h3>
+                                <p>Для любого входа из <var>n</var> элементов число шагов укладывается в верхнюю границу, полученную для худшего случая.</p>
+                            </div>
+                            <div data-viz-reveal>
+                                <h3>Такие входы встречаются</h3>
+                                <p>При линейном поиске отсутствующей записи приходится проверить все записи. Для такого запроса это обычный сценарий.</p>
+                            </div>
+                            <div data-viz-reveal>
+                                <h3>Средний случай может расти так же</h3>
+                                <p>В случайной перестановке при вставке сдвигается в среднем половина уже просмотренных элементов. Шагов меньше, но время всё равно растёт квадратично.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>Гарантия относится к выбранной модели вычислений. Для случайной перестановки различных ключей на проходе j ожидается (j − 1)/2 сдвигов и (j + 1)/2 проверок. Множитель около одной второй не меняет порядок роста. У рандомизированных алгоритмов возможен разный объём работы даже на одинаковом входе.</p>
+                </aside>
+            </section>
+
+            <section class="slide fx analysis-slide" id="growth-order" data-slide="16">
+                <div class="fx-wrap">
+                    <h2 class="fx-h" data-rv>Порядок роста и Θ-нотация</h2>
+                    <p class="analysis-lead" data-rv>Коэффициент и младшие члены опускаем. При больших входах Θ(n²) растёт медленнее Θ(n³).</p>
+                    <div class="fx-body">
+                        <div class="growth-stages" data-rv>
+                            <div><strong>Измерения</strong><span>Наносекунды на конкретной машине</span></div><b aria-hidden="true">→</b>
+                            <div><strong>Точное время</strong><span><math><mi>a</mi><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>n</mi><mo>+</mo><mi>c</mi></math> из стоимостей <math><msub><mi>c</mi><mi>i</mi></msub></math></span></div><b aria-hidden="true">→</b>
+                            <div><strong>Порядок роста</strong><span><math><mi>Θ</mi><mo>(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>)</mo></math> по старшему члену</span></div>
+                        </div>
+                        <div class="growth-example" data-rv>
+                            <h3>Как меняется вклад слагаемых в <math><mi>T</mi><mo>(</mo><mi>n</mi><mo>)</mo><mo>=</mo><mn>2</mn><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>100</mn><mi>n</mi><mo>+</mo><mn>500</mn></math></h3>
+                            <div class="growth-example-row">
+                                <span><var>n</var> = 10</span>
+                                <div class="growth-meter" style="--leading-share: 11.765%" aria-hidden="true"><i></i></div>
+                                <span>200 и 1 500</span>
+                            </div>
+                            <div class="growth-example-row">
+                                <span><var>n</var> = 1 000 000</span>
+                                <div class="growth-meter" style="--leading-share: 99.995%" aria-hidden="true"><i></i></div>
+                                <span>2 000 000 000 000 и 100 000 500</span>
+                            </div>
+                            <p class="analysis-note growth-legend"><span>Старший член</span><span>Младшие члены</span></p>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>В обозначении Θ оставляем порядок роста при больших n. Для 2n² + 100n + 500 доля младших членов при n = 1 000 000 составляет около 0,005%. Постоянный множитель перед n² меняет масштаб, а порядок остаётся Θ(n²), читается «тета от эн в квадрате». На небольших входах константы и младшие члены способны изменить результат сравнения.</p>
+                </aside>
+            </section>
+
+            <section class="slide fx" data-slide="17" data-chrome="whatnext">
+                <div class="timeline-next-container">
+                    <div class="fx-kicker" data-rv="fade">Дальше</div>
+                    <h2 class="fx-h" data-rv>Что далее</h2>
+                    <div class="timeline-next-columns" data-cols="1" data-density="normal">
+                        <div class="timeline-column">
+                            <div class="timeline-next">
+                            <div class="timeline-next-item completed">
+                            <div class="timeline-next-marker completed">
+                                <svg class="flat-icon" viewBox="0 0 24 24" style="width: 14px; height: 14px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </div>
+                            <div class="timeline-next-content">
+                                <div class="timeline-next-title">
+                                    <span style="text-decoration: line-through;"><a href="https://bc-122-introduction-to-algorithms-2-1-pomazkov.pages.dev" target="_blank" rel="noreferrer">Сортировка вставкой</a></span>
+                                    <span class="timeline-badge-completed">Пройдено</span>
+                                </div>
+                                <div class="timeline-next-speaker">
+                                    <img class="timeline-next-speaker-avatar" src="assets/speakers/pomazkov-anton.webp" alt="">
+                                    <span class="timeline-next-speaker-name">Антон Помазков</span>
+                                </div>
+                            </div>
+                        </div>
+
+                            <div class="timeline-next-item completed">
+                            <div class="timeline-next-marker completed">
+                                <svg class="flat-icon" viewBox="0 0 24 24" style="width: 14px; height: 14px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </div>
+                            <div class="timeline-next-content">
+                                <div class="timeline-next-title">
+                                    <span style="text-decoration: line-through;">Анализ алгоритмов</span>
+                                    <span class="timeline-badge-completed">Пройдено</span>
+                                </div>
+                                <div class="timeline-next-speaker">
+                                    <img class="timeline-next-speaker-avatar" src="assets/speakers/pomazkov-anton.webp" alt="">
+                                    <span class="timeline-next-speaker-name">Антон Помазков</span>
+                                </div>
+                            </div>
+                        </div>
+
+                            <div class="timeline-next-item next-large">
+                            <div class="timeline-next-marker active"></div>
+                            <div class="timeline-next-content">
+                                <div class="timeline-next-title">Разработка алгоритмов</div>
+                                <div class="timeline-next-speaker">
+                                    <img class="timeline-next-speaker-avatar" src="assets/speakers/nikiforov-artem.webp" alt="">
+                                    <span class="timeline-next-speaker-name">Артём Никифоров</span>
+                                </div>
+                            </div>
+                        </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    <p>На примере одного псевдокода мы получили три оценки. Уже упорядоченный вход даёт Θ(n), случайная перестановка при оговорённых условиях даёт в среднем Θ(n²), строгий обратный порядок даёт наихудшее Θ(n²). Дальше в главе идёт § 2.3 «Разработка алгоритмов», где авторы переходят к другому способу построения сортировки.</p>
+                </aside>
+            </section>
+</main>
+    </div>
+
+    
+
+
+    <!-- Переключатель темы: светлая ↔ тёмная (клавиша T) -->
+    <button class="theme-toggle" id="themeToggle" type="button" role="switch"
+            aria-checked="false" aria-label="Переключить тему" title="Светлая тема (T)">
+        <span class="theme-toggle-track">
+            <span class="theme-toggle-knob"></span>
+            <span class="theme-ico theme-ico-sun" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+            </span>
+            <span class="theme-ico theme-ico-moon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+            </span>
+        </span>
+    </button>
+
+    <!-- Содержание: список слайдов, клик — переход на слайд (клавиша O) -->
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false"
+            aria-controls="tocPanel" aria-label="Содержание презентации" title="Содержание (O)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"></path></svg>
+    </button>
+    <nav class="toc-panel" id="tocPanel" aria-label="Содержание презентации"></nav>
+
+    <!-- Движок презентации: клавиатура, масштаб, появление блоков, заметки (N) -->
+    <script src="assets/js/deck.js"></script>
+    <script src="assets/js/algorithm-analysis.js"></script>
+
+</body>
+</html>

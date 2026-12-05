@@ -1,0 +1,800 @@
+/* Контент раздела 2.2. Палитра и геометрия наследуются из шаблона докладов. */
+.analysis-slide .fx-body {
+    justify-content: center;
+    gap: 32px;
+    margin-top: 40px;
+}
+
+.analysis-slide h3 {
+    margin: 0 0 11px;
+    font-size: 35px;
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.analysis-slide p {
+    font-size: 31px;
+    line-height: 1.35;
+    color: var(--text-soft);
+}
+
+.analysis-slide .analysis-note {
+    font-size: 25px;
+    color: var(--text-muted);
+}
+
+.analysis-slide .analysis-lead {
+    margin-top: 21px;
+    color: var(--text-main);
+    font-size: 35px;
+    text-wrap: pretty;
+}
+
+.analysis-lead + .fx-body {
+    justify-content: flex-start;
+    margin-top: 28px;
+}
+
+.analysis-slide .formula-body { justify-content: center; }
+
+.analysis-slide code {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.analysis-slide sub {
+    font-size: 0.62em;
+    vertical-align: sub;
+    line-height: 0;
+}
+
+/* Вводные слайды: компоновка и отступы как в докладе о сортировке вставкой. */
+.analysis-slide .fx-wrap { inset: 90px 130px 115px; }
+.analysis-intro .intro-lead {
+    max-width: 1280px;
+    font-size: 41px;
+    line-height: 1.4;
+}
+
+.intro-lead strong { color: var(--text-main); }
+
+/* Два запуска с общей шкалой времени. */
+.benchmark-pair {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 80px;
+}
+
+.benchmark-run {
+    --bar-length: 20%;
+    --run-duration: 200ms;
+    --run-delay: 860ms;
+    padding: 28px 0 15px;
+    border-top: 1px solid var(--border-strong);
+}
+
+.benchmark-run + .benchmark-run {
+    --bar-length: 100%;
+    --run-duration: 1000ms;
+}
+
+.benchmark-device {
+    display: grid;
+    grid-template-rows: 182px auto;
+    align-items: center;
+    justify-items: center;
+    gap: 16px;
+    margin: 20px 0 26px;
+    color: var(--text-muted);
+    font-size: 30px;
+}
+
+.benchmark-rack {
+    width: 194px;
+    display: grid;
+    gap: 8px;
+    padding: 12px;
+    border: 2px solid var(--border-strong);
+    border-radius: 12px;
+    background: var(--bg-card);
+}
+
+.benchmark-rack i {
+    position: relative;
+    height: 24px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: repeating-linear-gradient(90deg, var(--bg-active) 0 2px, var(--bg-sunken) 2px 6px);
+}
+
+.benchmark-rack i::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--fx);
+}
+
+.benchmark-laptop {
+    position: relative;
+    width: 234px;
+    height: 145px;
+    display: grid;
+    justify-items: center;
+    padding: 12px 12px 2px;
+    border: 2px solid var(--border-strong);
+    border-radius: 12px 12px 3px 3px;
+    background: var(--bg-card);
+    box-sizing: border-box;
+}
+
+.benchmark-laptop i {
+    width: 100%;
+    height: 109px;
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-sunken);
+    background-image: linear-gradient(135deg, var(--bg-active), transparent 65%);
+}
+
+.benchmark-laptop::after {
+    content: "";
+    position: absolute;
+    bottom: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 270px;
+    height: 13px;
+    border: 1px solid var(--border-strong);
+    border-radius: 3px 3px 20px 20px;
+    background: var(--bg-active);
+}
+
+.benchmark-track {
+    height: 5px;
+    background: var(--border);
+}
+
+.benchmark-track i {
+    display: block;
+    width: var(--bar-length);
+    height: 100%;
+    background: var(--fx);
+    transform-origin: left center;
+}
+
+.benchmark-time {
+    display: block;
+    margin-top: 16px;
+    color: var(--fx);
+    font: 600 78px/1 var(--font-mono);
+}
+
+.benchmark-time small { font-size: 36px; }
+
+.slide.active .benchmark-track i {
+    animation: fxGrowX var(--run-duration) linear var(--run-delay) backwards;
+}
+
+.slide.active .benchmark-time {
+    animation: analysis-cell-in 380ms var(--ease-out) calc(var(--run-delay) + var(--run-duration)) backwards;
+}
+
+/* Четыре ресурса в одном ряду. */
+.resource-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.resource-list > div {
+    padding: 28px 26px 30px;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+}
+
+.resource-list .resource-primary {
+    border-color: var(--fx);
+    background: color-mix(in srgb, var(--fx) 9%, var(--bg));
+    color: var(--fx);
+}
+
+.resource-list h3 { font-size: 30px; }
+.resource-list p { font-size: 27px; }
+.resource-list > :nth-child(4) { --viz-delay: 860ms; }
+
+.resource-icon {
+    display: block;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Прямой доступ к памяти. */
+.ram-intro {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: 85px;
+}
+
+.ram-copy { display: grid; gap: 28px; }
+.ram-copy .intro-lead strong { white-space: nowrap; }
+
+.ram-source a {
+    color: var(--fx);
+    font-size: 25px;
+    text-decoration: underline;
+    text-underline-offset: .24em;
+}
+
+.ram-schematic {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.ram-schematic rect {
+    fill: var(--bg-card);
+    stroke: var(--border-strong);
+    stroke-width: 2;
+}
+
+.ram-schematic text {
+    fill: var(--text-main);
+    font: 500 26px var(--font-mono);
+    text-anchor: middle;
+    dominant-baseline: middle;
+}
+
+.ram-schematic .ram-schematic-label { font-family: var(--font-sans); }
+.ram-schematic .ram-schematic-cell {
+    fill: color-mix(in srgb, var(--fx) 10%, var(--bg-card));
+    stroke: var(--fx);
+}
+
+.ram-schematic .ram-schematic-address { fill: var(--fx); }
+
+.ram-schematic-route {
+    fill: none;
+    stroke: var(--fx);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 355;
+}
+
+.slide.active .ram-schematic-route {
+    animation: ram-route-in 770ms var(--ease-out) 600ms backwards;
+}
+
+@keyframes ram-route-in {
+    from { stroke-dashoffset: 355; }
+}
+
+/* Правило раскрывается на свободную высоту слайда. */
+.ram-rules {
+    --ram-summary-height: 62px;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+    counter-reset: ram-rule;
+}
+
+.ram-rules details {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--bg);
+    counter-increment: ram-rule;
+    transition: flex-grow 390ms var(--ease-out), flex-basis 390ms var(--ease-out);
+}
+
+.ram-rules:has(details[open]) details { flex: 0 0 var(--ram-summary-height); }
+
+.ram-rules:has(details[open]) details[open] { flex-grow: 1; }
+
+.ram-rules summary {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 100%;
+    padding: 0 30px;
+    box-sizing: border-box;
+    cursor: pointer;
+    font-size: 33px;
+    font-weight: 600;
+    list-style: none;
+}
+
+.ram-rules summary::-webkit-details-marker { display: none; }
+.ram-rules:has(details[open]) summary { height: var(--ram-summary-height); }
+.ram-rules summary:hover { background: var(--bg-hover); }
+.ram-rules summary:focus-visible { outline: 2px solid var(--fx); outline-offset: -4px; }
+
+.ram-rules summary::before {
+    content: counter(ram-rule, decimal-leading-zero);
+    color: var(--fx);
+    font: 500 23px var(--font-mono);
+}
+
+.ram-rules summary::after {
+    content: "+";
+    margin-left: auto;
+    color: var(--fx);
+    font: 400 30px var(--font-mono);
+}
+
+.ram-rules details[open] summary::after { content: "−"; }
+
+.ram-rule-panel {
+    position: absolute;
+    inset: var(--ram-summary-height) 30px 0;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 12px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+}
+
+.ram-rule-panel p { max-width: 1230px; font-size: 30px; }
+.slide.active .ram-rules details[open] .ram-rule-panel {
+    animation: analysis-cell-in 400ms var(--ease-out) 100ms backwards;
+}
+
+.ram-rule-demo {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 15px;
+    color: var(--text-main);
+    font-family: var(--font-mono);
+}
+
+.ram-demo-caption {
+    color: var(--text-muted);
+    font-size: 24px;
+}
+
+.ram-command-chain, .ram-calc, .ram-addresses, .ram-shift, .ram-bits {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.ram-command-chain > :nth-child(odd), .ram-addresses span, .ram-bits > * {
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+}
+
+.ram-command-chain > :nth-child(odd) {
+    min-width: 208px;
+    height: 70px;
+    font-size: 29px;
+}
+
+.ram-command-chain > :nth-child(even), .ram-shift > span { color: var(--fx); font-size: 44px; }
+.ram-command-chain > :nth-child(3) { --ram-step-delay: 1050ms; }
+.ram-command-chain > :nth-child(5) { --ram-step-delay: 1700ms; }
+.slide.active .ram-rules details[open] .ram-command-chain > :nth-child(odd) {
+    animation: ram-command-run 650ms ease var(--ram-step-delay, 400ms);
+}
+
+@keyframes ram-command-run {
+    20%, 80% { border-color: var(--fx); color: var(--fx); background: color-mix(in srgb, var(--fx) 12%, var(--bg-card)); }
+}
+
+.ram-calc { font-size: 64px; }
+.ram-calc-result b { color: var(--fx); }
+.slide.active .ram-rules details[open] .ram-calc-result {
+    animation: analysis-cell-in 440ms var(--ease-out) 640ms backwards;
+}
+
+.ram-addresses { gap: 8px; }
+.ram-addresses span {
+    width: 115px;
+    height: 69px;
+    font-size: 31px;
+}
+
+.slide.active .ram-rules details[open] .ram-addresses span {
+    animation: analysis-cell-in 350ms var(--ease-out) calc(330ms + var(--i, 0) * 80ms) backwards;
+}
+
+.ram-shift { --ram-bit-gap: 8px; --ram-bit-size: 72px; gap: 28px; }
+.ram-bits { gap: var(--ram-bit-gap); }
+
+.ram-bits > * {
+    width: var(--ram-bit-size);
+    height: var(--ram-bit-size);
+    box-sizing: border-box;
+    font-size: 37px;
+}
+
+.ram-bits b {
+    position: relative;
+    z-index: 1;
+    border-color: var(--fx);
+    background: color-mix(in srgb, var(--fx) 14%, var(--bg-card));
+    color: var(--fx);
+}
+
+.slide.active .ram-rules details[open] .ram-shift-result b {
+    animation: ram-shift-left 720ms var(--ease-out) 460ms backwards;
+}
+
+@keyframes ram-shift-left {
+    from { transform: translateX(calc(3 * (var(--ram-bit-size) + var(--ram-bit-gap)))); }
+}
+
+.ram-memory-example { display: grid; gap: 16px; }
+.ram-memory-example > div {
+    display: grid;
+    grid-template-columns: auto 320px auto;
+    align-items: center;
+    gap: 24px;
+    font-size: 28px;
+}
+
+.ram-memory-example i {
+    height: 4px;
+    background: var(--fx);
+    transform-origin: left center;
+}
+
+.ram-memory-example b { color: var(--fx); }
+.slide.active .ram-rules details[open] .ram-memory-example i {
+    animation: fxGrowX 680ms ease-out 410ms backwards;
+}
+.slide.active .ram-rules details[open] .ram-memory-example b {
+    animation: analysis-cell-in 330ms var(--ease-out) 1070ms backwards;
+}
+
+/* Размер входа и цена строки. */
+.insertion-measure {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.measure-panel {
+    padding: 32px;
+}
+
+.insertion-measure h3 { margin-bottom: 16px; }
+.measure-examples, .measure-code { margin-top: 26px; border-top: 1px solid var(--border); }
+
+.measure-examples > div,
+.measure-code > div {
+    min-height: 72px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.measure-examples > div {
+    display: grid;
+    align-content: center;
+    gap: 5px;
+}
+
+.measure-examples strong { font-size: 36px; line-height: 1.15; }
+.measure-examples span { color: var(--text-muted); font-size: 23px; }
+
+.measure-code > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 26px;
+}
+
+.measure-code strong { color: var(--fx); }
+.measure-cost .analysis-note { margin-top: 18px; }
+.measure-code > div:last-child { color: var(--text-muted); }
+
+/* Код и связанные с ним строки таблицы и слагаемые. */
+.cost-comparison {
+    --cost-row-height: 62px;
+    --cost-header-height: 58px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 52px;
+    align-items: start;
+}
+
+.cost-stacked {
+    --cost-row-height: 44px;
+    --cost-header-height: 48px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+}
+
+.cost-stacked > [data-insertion-pseudocode] {
+    width: min(100%, 1120px);
+    justify-self: center;
+}
+
+.cost-comparison .cost-heading {
+    display: flex;
+    align-items: center;
+    height: var(--cost-header-height);
+    margin: 0;
+    padding-inline: 20px;
+    font-size: 30px;
+}
+
+.cost-code {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 29px;
+}
+
+.cost-code li {
+    display: flex;
+    align-items: center;
+    height: var(--cost-row-height);
+    padding-inline: 20px;
+    border-top: 1px solid var(--border);
+    box-sizing: border-box;
+}
+
+.cost-line-number {
+    flex: 0 0 54px;
+    color: var(--text-muted);
+    font: 24px var(--font-mono);
+}
+
+.cost-code li:not(:first-child) code { padding-left: 32px; }
+.cost-code li:is(:nth-child(6), :nth-child(7)) code { padding-left: 64px; }
+.cost-code b { color: var(--fx); }
+.cost-code .cost-comment { color: var(--text-muted); }
+
+.cost-table {
+    width: 100%;
+    border-spacing: 0;
+    text-align: left;
+}
+
+.cost-table thead th {
+    height: var(--cost-header-height);
+    padding: 0 16px;
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.cost-table tbody :is(th, td) {
+    height: var(--cost-row-height);
+    padding: 0 16px;
+    border-top: 1px solid var(--border);
+    box-sizing: border-box;
+}
+
+.cost-table th:first-child { width: 64px; }
+.cost-table th:nth-child(2) { width: 205px; }
+.cost-table tbody th { color: var(--text-muted); font: 24px var(--font-mono); }
+.cost-table math { font-size: 32px; }
+
+.case-counts th:nth-child(2) { width: 113px; }
+.case-counts th:nth-child(3) { width: 197px; }
+.cost-skipped {
+    color: var(--text-muted);
+    outline: 2px dashed var(--text-muted);
+    outline-offset: -3px;
+}
+
+:where(#insertion-worst) :is([data-cost-row="6"], [data-cost-row="7"]) {
+    background-color: color-mix(in srgb, var(--fx) 8%, var(--bg));
+    box-shadow: inset 3px 0 var(--fx);
+}
+
+.cost-comparison [data-cost-row] { transition: background-color 150ms ease, color 150ms ease; }
+.cost-comparison .is-linked {
+    background-color: color-mix(in srgb, var(--fx) 12%, var(--bg));
+    box-shadow: inset 3px 0 var(--fx);
+}
+
+.cost-comparison .is-linked :is(.cost-line-number, th, math) { color: var(--fx); }
+.cost-comparison [data-cost-row]:focus-visible { outline: 2px solid var(--fx); outline-offset: -2px; }
+
+.time-formula {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 110px;
+    padding-block: 14px;
+    color: var(--text-main);
+    font-size: 55px;
+}
+
+.time-formula > * { flex: none; }
+#insertion-time .time-formula { font-size: 33px; }
+.formula-body .time-formula { font-size: 60px; }
+#insertion-worst-time .time-formula { font-size: 43px; }
+.time-operator { color: var(--text-muted); }
+.time-term {
+    display: grid;
+    align-items: center;
+    min-height: 66px;
+    padding-inline: 6px;
+    border-radius: 6px;
+}
+
+/* Формулы и графики лучшего и худшего случаев. */
+.case-growth {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 70px;
+}
+
+.case-growth .case-equation {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    font-size: 68px;
+    color: var(--fx);
+}
+
+.coefficient { position: relative; }
+
+.coefficient button {
+    padding: 0 2px;
+    border: 0;
+    border-bottom: 2px dotted currentColor;
+    background: none;
+    color: inherit;
+    font: inherit;
+    line-height: 1;
+    cursor: help;
+}
+
+.coefficient button:focus-visible { outline: 2px solid var(--fx); outline-offset: 4px; }
+
+.coefficient-tip {
+    position: absolute;
+    z-index: 1;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    visibility: hidden;
+    width: max-content;
+    padding: 14px 20px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    color: var(--text-main);
+    font-size: 36px;
+}
+
+#quadratic-c { inset-inline: auto 0; transform: none; }
+.coefficient:not([data-dismissed]):is(:hover, :focus-within) .coefficient-tip { visibility: visible; }
+.case-equation:has(.coefficient:hover) .coefficient:not(:hover) .coefficient-tip { visibility: hidden; }
+
+.case-chart { margin: 0; }
+.case-chart svg { display: block; width: 100%; }
+.case-chart figcaption { margin-top: 12px; text-align: center; }
+
+.case-chart-grid text,
+.case-chart-axis-label,
+.case-chart-points text {
+    fill: var(--text-muted);
+    font: 24px var(--font-mono);
+    dominant-baseline: middle;
+}
+
+.case-chart-grid path { stroke: var(--border); }
+.case-chart-axis { fill: none; stroke: var(--border-strong); stroke-width: 2; }
+.case-chart-axis-label { fill: var(--text-main); }
+
+.case-chart-curve {
+    fill: none;
+    stroke: var(--fx);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+}
+
+.case-chart-points path { stroke: var(--fx); stroke-dasharray: 5 6; }
+.case-chart-points circle, .case-chart-points text { fill: var(--fx); }
+
+.slide.active .case-chart-curve {
+    animation: case-curve-in 900ms ease-out 430ms backwards;
+}
+
+.slide.active .case-chart-points {
+    animation: analysis-cell-in 330ms var(--ease-out) 1260ms backwards;
+}
+
+@keyframes case-curve-in {
+    from { stroke-dashoffset: 1; }
+}
+
+/* Выводы после сравнения случаев. */
+.worst-reasons {
+    display: grid;
+    gap: 42px;
+}
+
+.growth-stages {
+    display: grid;
+    grid-template-columns: 1fr 48px 1fr 48px 1fr;
+    align-items: center;
+    gap: 14px;
+}
+
+.growth-stages > div {
+    display: grid;
+    gap: 10px;
+    min-height: 102px;
+    padding: 20px 0;
+}
+
+.growth-stages strong { font-size: 31px; }
+.growth-stages span { color: var(--text-muted); font-size: 26px; }
+.growth-stages > b, .growth-stages > div:last-child span { color: var(--fx); }
+.growth-stages > b { font-size: 35px; text-align: center; }
+
+.growth-example { padding: 22px 0; }
+.growth-example h3 { margin-bottom: 16px; }
+.growth-example-row {
+    display: grid;
+    grid-template-columns: 225px 1fr 480px;
+    align-items: center;
+    gap: 24px;
+    padding: 14px 0;
+    font-size: 28px;
+    font-variant-numeric: tabular-nums;
+}
+
+.growth-meter {
+    height: 19px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--border-strong);
+}
+
+.growth-meter i { display: block; width: var(--leading-share); height: 100%; background: var(--fx); }
+.growth-legend { display: flex; gap: 28px; }
+.growth-legend span::before {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 10px;
+    background: var(--border-strong);
+}
+
+.growth-legend span:first-child::before { background: var(--fx); }
+@keyframes analysis-cell-in {
+    from { opacity: 0; transform: translateY(13px); }
+}
+
+.slide.active [data-viz-reveal] {
+    animation: analysis-cell-in 530ms var(--ease-out) var(--viz-delay, 470ms) backwards;
+}
+
+[data-viz-reveal]:nth-child(2) { --viz-delay: 600ms; }
+[data-viz-reveal]:nth-child(3) { --viz-delay: 730ms; }
+
+@media (prefers-reduced-motion: reduce) {
+    .analysis-slide *,
+    .analysis-slide *::before,
+    .analysis-slide *::after {
+        animation-duration: 0.001ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.001ms !important;
+    }
+}

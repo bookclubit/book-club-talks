@@ -25,6 +25,7 @@ import {
   buildAgenda,
   buildWhatNext,
   dropChromeSlide,
+  productionSlidesUrl,
   renumberSlides,
   replaceTimeline,
   replaceTitleSpeaker,
@@ -83,7 +84,7 @@ const items = parsed.map((p) => ({
   title: p.title,
   topicId: p.topic_id ?? p.topicId,
   speaker: p.speaker,
-  slidesUrl: p.slides_url ?? p.slidesUrl,
+  slidesUrl: productionSlidesUrl(p.slides_url ?? p.slidesUrl),
   // Глава темы — по ней таймлайн раскладывается по колонкам.
   group: p.group ?? p.chapter_title ?? p.chapterTitle,
   current: Boolean(p.current),
@@ -98,6 +99,7 @@ if (currentIdx < 0)
   fail(
     `Не понять, какая тема принадлежит докладу ${talk}: пометьте её "current": true или задайте ей slides_url ${selfUrl}.`,
   );
+items[currentIdx].slidesUrl = selfUrl;
 
 // Аватарки спикеров программы — доклад автономен, файлы лежат внутри папки.
 const DATA = resolve(args.data || env.BOOK_CLUB_DATA || join(ROOT, '..', 'book-club-data'));

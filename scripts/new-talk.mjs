@@ -57,6 +57,19 @@ function cfProjectNameError(project) {
   return null;
 }
 
+/** У превью Pages тот же проект, что и у боевого адреса, но есть поддомен. */
+export function productionSlidesUrl(value) {
+  if (!value) return '';
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return '';
+    const pages = url.hostname.match(/(?:^|\.)(bc-[a-z0-9-]+)\.pages\.dev$/);
+    return pages ? `https://${pages[1]}.pages.dev` : url.href;
+  } catch {
+    return '';
+  }
+}
+
 function parseArgs(argv) {
   const a = {};
   for (let i = 0; i < argv.length; i++) {
@@ -133,7 +146,7 @@ export function replaceTimeline(html, kind, block) {
   const slide = html.match(chromeSlideRe(kind));
   if (!slide) return html;
   const updated = slide[0].replace(
-    /(<\/h2>)[\s\S]*(<\/div>\s*<\/section>)/,
+    /(<\/h2>)[\s\S]*(<\/div>(?:\s*<aside\b[^>]*>[\s\S]*?<\/aside>)?\s*<\/section>)/,
     (_, head, tail) => `${head}\n                    ${block}\n                ${tail}`,
   );
   return html.replace(slide[0], updated);
@@ -145,8 +158,9 @@ export function replaceTimeline(html, kind, block) {
 // видно не только что будет, но и кто выступает.
 function timelineItem(item, state) {
   const title = esc(item.title);
-  const link = item.slidesUrl
-    ? `<a href="${esc(item.slidesUrl)}" target="_blank" rel="noreferrer">${title}</a>`
+  const url = productionSlidesUrl(item.slidesUrl);
+  const link = url
+    ? `<a href="${esc(url)}" target="_blank" rel="noreferrer">${title}</a>`
     : title;
 
   const speaker = item.speaker?.name
@@ -786,9 +800,9 @@ async function main() {
   // У объединённых тем номер берётся по ведущей теме группы — так же его
   // считает CMS, когда заранее сообщает спикеру адрес слайдов.
   const topicNo = chapter.topics.findIndex((t) => t.id === topic.id) + 1 || topicIdx + 1;
-  const parts = ['BC', stream, code, chapter.order, topicNo, surname];
-  if (seq) parts.push(seq);
-  const folder = parts.join('-');
+  const folderFor = (number, speakerSurname) => ['BC', stream, code, chapter.order, number, speakerSurname].join('-');
+  const stem = folderFor(topicNo, surname);
+  const folder = seq ? `${stem}-${seq}` : stem;
   const project = folder.toLowerCase();
 
   // Имя папки считает генератор, а ссылку на слайды для заявки и сообщения
@@ -809,6 +823,19 @@ async function main() {
   if (nameError)
     fail(`${nameError}.\n  Проверьте составные части имени: стрим "${stream}", код книги "${code}", номер главы "${chapter.order}", номер темы "${topicNo}", фамилию "${surname}"${seq ? `, суффикс "${seq}"` : ''}.`);
   const domain = `https://${project}.pages.dev`;
+  // Текущий адрес задан именем папки, даже если его ещё нет в снимке программы.
+  program.items[program.currentIdx].slidesUrl = domain;
+  // При ручном запуске восстанавливаем адреса известных спикеров этой главы.
+  for (const item of program.items) {
+    if (productionSlidesUrl(item.slidesUrl)) continue;
+    const knownTopic = talks.find((entry) => entry.id === item.topicId);
+    if (!knownTopic) continue;
+    const number = chapter.topics.findIndex((entry) => entry.id === knownTopic.id) + 1;
+    const speakerId = knownTopic.speakers?.length === 1 ? knownTopic.speakers[0] : null;
+    if (!speakerId) continue;
+    const neighbor = folderFor(number, String(speakerId).split('-')[0].toUpperCase()).toLowerCase();
+    if (!cfProjectNameError(neighbor)) item.slidesUrl = `https://${neighbor}.pages.dev`;
+  }
   const relPath = `talks/${folder}`;
   const target = join(ROOT, 'talks', folder);
 

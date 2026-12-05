@@ -56,11 +56,13 @@ jobs:
           printf '%s' "$PROGRAM" > program.json
 
           # Папки докладов — из ссылок на слайды (bc-115-… → BC-115-…).
-          FOLDERS=$(node -e '
-            const p = JSON.parse(require("fs").readFileSync("program.json", "utf8"));
+          FOLDERS=$(node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            import { productionSlidesUrl } from "./scripts/new-talk.mjs";
+            const p = JSON.parse(readFileSync("program.json", "utf8"));
             const out = [];
             for (const t of p) {
-              const url = t.slides_url ?? t.slidesUrl;
+              const url = productionSlidesUrl(t.slides_url ?? t.slidesUrl);
               if (!url) continue;
               try { out.push(new URL(url).hostname.split(".")[0].toUpperCase()); } catch {}
             }
